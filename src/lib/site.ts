@@ -5,7 +5,7 @@ export const site = {
   brandShort: "SmartToolHub",
   tagline: "Free Online Calculators & Seller Profit Tools for India",
   description:
-    "Free online calculators by SmartToolHub India for GST, Zakat, profit margin, discounts, Amazon, Flipkart & Meesho seller fees, and everyday math in Indian Rupees (₹).",
+    "Free online calculators by SmartToolHub India for GST, Zakat, profit margin, retail math (sell-through, WOS, GMROI, OTB), Amazon, Flipkart & Meesho seller fees, and everyday math in Indian Rupees (₹).",
   url: rawUrl.replace(/\/$/, ""),
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
   adsenseSlot: process.env.NEXT_PUBLIC_ADSENSE_SLOT || "",

@@ -69,8 +69,8 @@
     <text x="44" y="33" fill="#93C5FD" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600">Nisab Ready</text>
   </g>
 
-  <g transform="translate(36, 326)">
-    <rect x="0" y="0" width="176" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.98"/>
+  <g transform="translate(24, 326)">
+    <rect x="0" y="0" width="196" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.98"/>
     <circle cx="24" cy="23" r="12" fill="url(#accentEmerald)"/>
     <text x="24" y="27" text-anchor="middle" fill="#064E3B" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800">₹</text>
     <text x="44" y="21" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700">Amazon · Flipkart · Meesho</text>

@@ -5,6 +5,18 @@ export interface BreadcrumbEntry {
   item: string;
 }
 
+export function organizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    alternateName: site.brandShort,
+    url: site.url,
+    description: site.description,
+    logo: abs("/smarttoolhub-hero.svg"),
+  };
+}
+
 export function websiteSchema() {
   return {
     "@context": "https://schema.org",

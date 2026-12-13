@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${tool.name} – Free Online Calculator`,
     description: `${tool.description} Free online calculator by ${site.name}.`,
+    keywords: tool.keywords,
     alternates: { canonical: `/tools/${tool.slug}` },
     openGraph: {
       type: "website",

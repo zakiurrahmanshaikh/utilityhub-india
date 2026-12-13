@@ -11,14 +11,14 @@ import { websiteSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: `${site.name} – Free GST, Zakat, Margin & Seller Profit Calculators` },
+  title: { absolute: `${site.name} – Free GST, Zakat, Retail Math & Seller Profit Calculators` },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,
     url: site.url,
-    title: `${site.name} – Free GST, Zakat, Margin & Seller Profit Calculators`,
+    title: `${site.name} – Free GST, Zakat, Retail Math & Seller Profit Calculators`,
     description: site.description,
   },
 };
@@ -36,8 +36,8 @@ const faqs = [
   { q: "Is SmartToolHub India free to use?", a: "Yes. Every tool is free, with no registration or download." },
   { q: "Is my data safe?", a: "The numbers you enter are processed in your browser and are not sent to our servers. See the Privacy Policy for details on cookies and advertising." },
   { q: "How accurate are the calculators?", a: "They apply standard formulas to the values you enter, and each page explains the method. Results are only as accurate as your inputs, and rates, fees and rules can change." },
-  { q: "Which tools are available?", a: "Zakat, GST, margin, discount, percentage, age, Amazon fee, Flipkart fee and Meesho profit calculators, grouped into Islamic, Business, Ecommerce and Daily Utility categories." },
-  { q: "Why do some calculators have default values I can edit?", a: "Marketplace fees and tax rates differ by product and change over time. The defaults are examples, so replace them with the figures from your own account, invoice or official notification." },
+  { q: "Which tools are available?", a: "Zakat, GST, profit margin, retail math (sell-through, WOS, GMROI, OTB), discount, percentage, age, Amazon fee, Flipkart fee and Meesho profit calculators, grouped into Islamic, Business & Retail Math, Ecommerce and Daily Utility categories." },
+  { q: "Why do some calculators have default values I can edit?", a: "Marketplace fees, retail planning targets and tax rates differ by product and change over time. The defaults are examples, so replace them with the figures from your own account, plan, invoice or official notification." },
   { q: "Are the results tax, financial or religious advice?", a: "No. They are estimates for general information. For tax filings, financial decisions or religious rulings, consult a Chartered Accountant, financial adviser or qualified scholar." },
   { q: "Do the tools work on my phone?", a: "Yes. The site is designed mobile-first and works in any modern mobile browser." },
   { q: "How can I suggest a new tool or report a mistake?", a: "Use the Contact page. Tool requests and corrections are welcome." },
@@ -82,7 +82,7 @@ export default function Home() {
             <div className="relative mx-auto w-full">
               <img
                 src="/smarttoolhub-hero.svg"
-                alt="SmartToolHub India calculators for GST, Zakat, margin, and Indian e-commerce sellers"
+                alt="SmartToolHub India calculators for GST, Zakat, margin, retail math, and Indian e-commerce sellers"
                 className="mx-auto block h-auto w-full object-contain drop-shadow-xl"
               />
             </div>
@@ -104,7 +104,7 @@ export default function Home() {
 
         <section className="mt-10" aria-labelledby="featured">
           <h2 id="featured" className="text-2xl font-semibold">Featured Tools</h2>
-          <p className="mt-1 text-slate-600">Our most-used calculators for tax, Zakat, marketplace selling and everyday maths.</p>
+          <p className="mt-1 text-slate-600">Our most-used calculators for tax, Zakat, retail math, marketplace selling and everyday maths.</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{popularTools().map((t) => <ToolCard key={t.slug} tool={t} />)}</div>
         </section>
 

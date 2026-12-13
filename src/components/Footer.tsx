@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-semibold text-slate-800">{site.name}</p>
-          <p className="mt-2">Free online calculators and seller profit tools for India, in rupees (₹).</p>
+          <p className="mt-2">Free online calculators, retail math, and seller profit tools for India, in rupees (₹).</p>
         </div>
         <nav aria-labelledby="footer-categories">
           <h2 id="footer-categories" className="font-semibold text-slate-800">

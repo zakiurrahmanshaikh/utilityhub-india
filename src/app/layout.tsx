@@ -2,16 +2,31 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { organizationSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} – Free GST, Zakat, Margin & Seller Profit Calculators`,
+    default: `${site.name} – Free GST, Zakat, Retail Math & Seller Profit Calculators`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  keywords: [
+    "smarttoolhub india",
+    "gst calculator india",
+    "zakat calculator india",
+    "retail math calculator",
+    "sell through calculator",
+    "weeks of supply wos",
+    "gmroi calculator",
+    "open to buy otb",
+    "amazon india fee calculator",
+    "flipkart seller fee calculator",
+    "meesho profit calculator",
+  ],
   alternates: {
     canonical: "/",
   },
@@ -19,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     url: site.url,
-    title: `${site.name} – Free GST, Zakat, Margin & Seller Profit Calculators`,
+    title: `${site.name} – Free GST, Zakat, Retail Math & Seller Profit Calculators`,
     description: site.description,
   },
 };
@@ -31,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
+        <JsonLd data={organizationSchema()} />
         {site.adsenseClient && (
           <Script
             async
