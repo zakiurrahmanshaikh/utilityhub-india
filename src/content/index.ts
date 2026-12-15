@@ -2,7 +2,6 @@ import type { ComponentType } from "react";
 import AgeGuide from "./age-calculator";
 import AmazonFeeGuide from "./amazon-india-fee-calculator";
 import DiscountGuide from "./discount-calculator";
-import EmiGuide from "./emi-calculator";
 import FlipkartFeeGuide from "./flipkart-fee-calculator";
 import GstGuide from "./gst-calculator";
 import ImageResizerGuide from "./jpeg-image-resizer";
@@ -17,7 +16,6 @@ export const guides: Record<string, ComponentType> = {
   "age-calculator": AgeGuide,
   "amazon-india-fee-calculator": AmazonFeeGuide,
   "discount-calculator": DiscountGuide,
-  "emi-calculator": EmiGuide,
   "flipkart-fee-calculator": FlipkartFeeGuide,
   "gst-calculator": GstGuide,
   "jpeg-image-resizer": ImageResizerGuide,

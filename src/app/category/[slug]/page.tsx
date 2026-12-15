@@ -5,14 +5,15 @@ import ToolCard from "@/components/ToolCard";
 import { categories, getCategory, toolsInCategory } from "@/lib/tools";
 import { site } from "@/lib/site";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return categories.map((c) => ({ slug: c.slug, category: c.slug }));
+  return categories.map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug?: string; category?: string }> }): Promise<Metadata> {
-  const resolved = await params;
-  const key = resolved.slug || resolved.category || "";
-  const cat = getCategory(key);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const cat = getCategory(slug);
   if (!cat) return {};
   return {
     title: `${cat.name} – Free Online Calculators`,
@@ -28,10 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   };
 }
 
-export default async function CategoryPage({ params }: { params: Promise<{ slug?: string; category?: string }> }) {
-  const resolved = await params;
-  const key = resolved.slug || resolved.category || "";
-  const cat = getCategory(key);
+export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const cat = getCategory(slug);
   if (!cat) notFound();
   const list = toolsInCategory(cat.slug);
 

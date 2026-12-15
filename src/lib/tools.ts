@@ -36,7 +36,7 @@ export const categories: Category[] = [
     name: "Business & Retail Math Tools",
     icon: "🧾",
     description:
-      "GST, EMI, profit margin, sell-through, weeks of supply (WOS), GMROI, open-to-buy (OTB), discount, and percentage calculators.",
+      "GST, profit margin, sell-through, weeks of supply (WOS), GMROI, open-to-buy (OTB), discount, and percentage calculators.",
   },
   {
     slug: "ecommerce",
@@ -76,30 +76,6 @@ export const tools: ToolItem[] = [
       {
         q: "How are CGST and SGST calculated for intra-state sales?",
         a: "For intra-state supplies in India, the total GST rate is split equally into half CGST and half SGST.",
-      },
-    ],
-  },
-  {
-    slug: "emi-calculator",
-    name: "Loan EMI Calculator",
-    category: "business",
-    description:
-      "Calculate monthly loan EMI, total interest payable, and total repayment in Indian Rupees (₹) for home, business, auto, or personal loans.",
-    keywords: ["emi calculator india", "loan emi calculator", "monthly emi", "home loan emi", "interest calculator"],
-    popular: true,
-    latest: true,
-    howTo: [
-      "Enter the loan principal in rupees (₹), annual interest rate (%), and loan tenure in months or years.",
-      "Review the exact monthly EMI, total interest cost, and total payment over the full tenure.",
-    ],
-    faqs: [
-      {
-        q: "How is monthly EMI calculated?",
-        a: "EMI = [P × r × (1 + r)^n] ÷ [(1 + r)^n − 1], where P is principal, r is monthly interest rate (annual rate ÷ 12 ÷ 100), and n is total monthly installments.",
-      },
-      {
-        q: "How does tenure affect total interest?",
-        a: "A longer tenure lowers monthly EMI but increases total interest paid over the life of the loan.",
       },
     ],
   },
@@ -194,13 +170,13 @@ export const tools: ToolItem[] = [
     name: "UPI & QR Code Generator",
     category: "daily-utility",
     description:
-      "Generate QR codes in your browser for UPI payments (upi://pay), website URLs, Wi-Fi details, or text with instant SVG and PNG download.",
+      "Generate QR codes in your browser for UPI payments (upi://pay), website URLs, Wi-Fi details, or text with instant PNG download.",
     keywords: ["upi qr code generator", "qr code generator online", "payment qr code", "free qr generator", "upi link qr"],
     popular: true,
     latest: true,
     howTo: [
       "Select UPI Payment, URL, Wi-Fi, or Plain Text and fill in the required fields.",
-      "Verify the generated QR payload and download as PNG or SVG directly in your browser.",
+      "Verify the generated QR payload and download as PNG directly in your browser.",
     ],
     faqs: [
       {
