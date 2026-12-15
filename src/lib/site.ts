@@ -5,7 +5,7 @@ export const site = {
   brandShort: "SmartToolHub",
   tagline: "Free Online Calculators & Browser Utilities for India",
   description:
-    "Free browser-based calculators and utilities by SmartToolHub India for GST, Zakat, profit margin, retail math (sell-through, WOS, GMROI, OTB), Amazon, Flipkart & Meesho seller fees, UPI QR codes, image resizing, and everyday math in Indian Rupees (₹).",
+    "Free browser-based calculators and utilities by SmartToolHub India for GST, Zakat, profit margin, landing cost & break-even, retail math (sell-through, WOS, GMROI, OTB), land area conversion, unit price & pack comparison, invoice/receipt splitter, JPG to PDF, UPI QR codes, image resizing, and everyday math in Indian Rupees (₹).",
   url: rawUrl.replace(/\/$/, ""),
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
   adsenseSlot: process.env.NEXT_PUBLIC_ADSENSE_SLOT || "",

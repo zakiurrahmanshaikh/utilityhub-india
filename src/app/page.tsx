@@ -11,33 +11,33 @@ import { websiteSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: `${site.name} – Free GST, Zakat, Retail Math & Seller Profit Calculators` },
+  title: { absolute: `${site.name} – Free GST, Zakat, Retail Math, PDF & Seller Profit Calculators` },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,
     url: site.url,
-    title: `${site.name} – Free GST, Zakat, Retail Math & Seller Profit Calculators`,
+    title: `${site.name} – Free GST, Zakat, Retail Math, PDF & Seller Profit Calculators`,
     description: site.description,
   },
 };
 
 const trust = [
-  { icon: "🔒", title: "Private by design", text: "Calculations and QR/image utilities run in your browser without sending your data to our servers." },
+  { icon: "🔒", title: "Private by design", text: "Calculations, PDFs, and QR/image utilities run in your browser without sending your data to our servers." },
   { icon: "🧾", title: "Transparent formulas", text: "Every tool shows how the answer is calculated, with worked examples you can check by hand." },
   { icon: "⚙️", title: "Clear assumptions", text: "Where a result depends on rates or fees that change, the values are editable and clearly labelled as examples." },
-  { icon: "🇮🇳", title: "Built for India", text: "Amounts in rupees, Indian number formatting, GST, UPI QR, and tools for Amazon India, Flipkart and Meesho sellers." },
+  { icon: "🇮🇳", title: "Built for India", text: "Amounts in rupees, Indian number formatting, GST, UPI QR, land area units, and tools for Amazon India, Flipkart and Meesho sellers." },
   { icon: "📱", title: "Fast and mobile-first", text: "Pre-built pages load quickly and every calculator is designed to be comfortable on a phone." },
   { icon: "🆓", title: "Free, no sign-up", text: "Open a tool and use it. No account, no download and no hidden steps." },
 ];
 
 const faqs = [
   { q: "Is SmartToolHub India free to use?", a: "Yes. Every tool is free, with no registration or download." },
-  { q: "Is my data safe?", a: "The numbers, UPI details, and images you enter are processed in your browser and are not sent to our servers. See the Privacy Policy for details on cookies and advertising." },
+  { q: "Is my data safe?", a: "The numbers, UPI details, PDFs, and images you enter are processed in your browser and are not sent to our servers. See the Privacy Policy for details on cookies and advertising." },
   { q: "How accurate are the calculators?", a: "They apply standard formulas to the values you enter, and each page explains the method. Results are only as accurate as your inputs, and rates, fees and rules can change." },
-  { q: "Which tools are available?", a: "Zakat, GST, profit margin, retail math (sell-through, WOS, GMROI, OTB), UPI & QR code generator, JPEG & image resizer, discount, percentage, age, Amazon fee, Flipkart fee and Meesho profit calculators." },
-  { q: "Why do some calculators have default values I can edit?", a: "Marketplace fees, retail planning targets and tax rates differ by product and change over time. The defaults are examples, so replace them with the figures from your own account, plan, invoice or official notification." },
+  { q: "Which tools are available?", a: "Zakat, GST, profit margin, landing cost & break-even, retail math (sell-through, WOS, GMROI, OTB), JPG/PNG to PDF converter, Indian land area converter, unit price comparison, bill split, UPI & QR code generator, JPEG & image resizer, discount, percentage, age, Amazon fee, Flipkart fee and Meesho profit calculators." },
+  { q: "Why do some calculators have default values I can edit?", a: "Marketplace fees, retail planning targets, land units and tax rates differ by product/location and change over time. The defaults are examples, so replace them with the figures from your own account, plan, invoice or official notification." },
   { q: "Are the results tax, financial or religious advice?", a: "No. They are estimates for general information. For tax filings, financial decisions or religious rulings, consult a Chartered Accountant, financial adviser or qualified scholar." },
 ];
 
@@ -80,7 +80,7 @@ export default function Home() {
             <div className="relative mx-auto w-full">
               <img
                 src="/smarttoolhub-hero.svg"
-                alt="SmartToolHub India calculators for GST, Zakat, margin, retail math, QR codes, and Indian e-commerce sellers"
+                alt="SmartToolHub India calculators for GST, Zakat, margin, landing cost, retail math, QR codes, and Indian e-commerce sellers"
                 className="mx-auto block h-auto w-full object-contain drop-shadow-xl"
               />
             </div>
@@ -102,7 +102,7 @@ export default function Home() {
 
         <section className="mt-10" aria-labelledby="featured">
           <h2 id="featured" className="text-2xl font-semibold">Featured Tools</h2>
-          <p className="mt-1 text-slate-600">Our most-used calculators and utilities for tax, Zakat, retail math, QR codes and marketplace selling.</p>
+          <p className="mt-1 text-slate-600">Our most-used calculators and utilities for tax, Zakat, landing cost, retail math, PDF/QR tools and marketplace selling.</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{popularTools().map((t) => <ToolCard key={t.slug} tool={t} />)}</div>
         </section>
 

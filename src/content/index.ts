@@ -5,10 +5,15 @@ import DiscountGuide from "./discount-calculator";
 import FlipkartFeeGuide from "./flipkart-fee-calculator";
 import GstGuide from "./gst-calculator";
 import ImageResizerGuide from "./jpeg-image-resizer";
+import ImageToPdfGuide from "./image-to-pdf-converter";
+import BillSplitGuide from "./invoice-bill-split-calculator";
+import LandAreaGuide from "./land-area-converter-india";
+import LandingCostGuide from "./landing-cost-break-even-calculator";
 import MeeshoProfitGuide from "./meesho-profit-calculator";
 import PercentageGuide from "./percentage-calculator";
 import ProfitMarginGuide from "./profit-margin-calculator";
 import RetailMathGuide from "./retail-merchandise-math-calculator";
+import UnitPriceGuide from "./unit-price-comparison-calculator";
 import UpiQrGuide from "./upi-qr-code-generator";
 import ZakatGuide from "./zakat-calculator";
 
@@ -18,11 +23,16 @@ export const guides: Record<string, ComponentType> = {
   "discount-calculator": DiscountGuide,
   "flipkart-fee-calculator": FlipkartFeeGuide,
   "gst-calculator": GstGuide,
+  "image-to-pdf-converter": ImageToPdfGuide,
+  "invoice-bill-split-calculator": BillSplitGuide,
   "jpeg-image-resizer": ImageResizerGuide,
+  "land-area-converter-india": LandAreaGuide,
+  "landing-cost-break-even-calculator": LandingCostGuide,
   "meesho-profit-calculator": MeeshoProfitGuide,
   "percentage-calculator": PercentageGuide,
   "profit-margin-calculator": ProfitMarginGuide,
   "retail-merchandise-math-calculator": RetailMathGuide,
+  "unit-price-comparison-calculator": UnitPriceGuide,
   "upi-qr-code-generator": UpiQrGuide,
   "zakat-calculator": ZakatGuide,
 };

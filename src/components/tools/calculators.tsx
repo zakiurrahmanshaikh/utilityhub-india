@@ -3,6 +3,7 @@
 import CalculatorRunner from "@/components/CalculatorRunner";
 import FlipkartFeeCalculator from "@/components/FlipkartFeeCalculator";
 import ImageResizer from "@/components/ImageResizer";
+import ImageToPdfConverter from "@/components/ImageToPdfConverter";
 import QrCodeGenerator from "@/components/QrCodeGenerator";
 
 export default function Calculators({ slug, name }: { slug: string; name: string }) {
@@ -13,6 +14,8 @@ export default function Calculators({ slug, name }: { slug: string; name: string
       return <QrCodeGenerator name={name} />;
     case "jpeg-image-resizer":
       return <ImageResizer name={name} />;
+    case "image-to-pdf-converter":
+      return <ImageToPdfConverter name={name} />;
     default:
       return <CalculatorRunner slug={slug} name={name} />;
   }

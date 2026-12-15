@@ -36,20 +36,20 @@ export const categories: Category[] = [
     name: "Business & Retail Math Tools",
     icon: "🧾",
     description:
-      "GST, profit margin, sell-through, weeks of supply (WOS), GMROI, open-to-buy (OTB), discount, and percentage calculators.",
+      "GST, profit margin, landing cost & break-even, sell-through, weeks of supply (WOS), GMROI, open-to-buy (OTB), discount, and percentage calculators.",
   },
   {
     slug: "ecommerce",
     name: "Ecommerce Tools",
     icon: "📦",
-    description: "Net profit and fee calculators for Amazon India, Flipkart, and Meesho sellers.",
+    description: "Net profit, landing cost, and fee calculators for Amazon India, Flipkart, and Meesho sellers.",
   },
   {
     slug: "daily-utility",
     name: "Daily Utility Tools",
     icon: "🧮",
     description:
-      "Fast browser-based utilities including UPI & QR code generator, JPEG/image resizer, age calculator, and percentage math.",
+      "Fast browser-based utilities including JPG to PDF converter, UPI & QR code generator, JPEG/image resizer, land area converter, unit price comparison, bill split, age calculator, and percentage math.",
   },
 ];
 
@@ -62,7 +62,7 @@ export const tools: ToolItem[] = [
       "Calculate GST-exclusive base price, GST-inclusive total, CGST & SGST split, and reverse GST in Indian Rupees (₹).",
     keywords: ["gst calculator india", "cgst sgst calculator", "inclusive exclusive gst", "reverse gst", "gst tax"],
     popular: true,
-    latest: true,
+    latest: false,
     howTo: [
       "Choose whether your entered amount is GST-exclusive (add GST) or GST-inclusive (extract GST).",
       "Enter the price in rupees (₹) and select a common Indian GST slab (5%, 12%, 18%, 28%) or enter a custom rate.",
@@ -87,7 +87,7 @@ export const tools: ToolItem[] = [
       "Calculate 2.5% annual Zakat on cash, bank savings, gold, silver, receivables, and business stock in Indian Rupees (₹).",
     keywords: ["zakat calculator india", "zakat on gold silver", "nisab calculator", "2.5 zakat", "islamic finance"],
     popular: true,
-    latest: true,
+    latest: false,
     howTo: [
       "Enter cash, bank balances, gold/silver value, investments, receivables, and business inventory in ₹.",
       "Enter short-term liabilities/debts due and your chosen Nisab threshold in ₹.",
@@ -112,6 +112,7 @@ export const tools: ToolItem[] = [
       "Calculate gross profit in ₹, gross margin %, markup %, and target selling price for a desired margin.",
     keywords: ["profit margin calculator", "gross margin vs markup", "selling price margin", "business profit"],
     popular: true,
+    latest: false,
     howTo: [
       "Enter your product/sourcing cost (₹), selling price (₹), and target margin %.",
       "Compare gross profit in ₹, gross margin % (on selling price), and markup % (on cost).",
@@ -125,6 +126,41 @@ export const tools: ToolItem[] = [
       {
         q: "How do I calculate selling price for a target gross margin?",
         a: "Target Selling Price = Cost ÷ (1 − Target Margin % ÷ 100). For example, a ₹600 cost at a 25% gross margin requires ₹800.",
+      },
+    ],
+  },
+  {
+    slug: "landing-cost-break-even-calculator",
+    name: "Landing Cost & Break-Even Calculator",
+    category: "business",
+    description:
+      "Calculate total landed unit cost (sourcing, freight, customs/duty, packaging, IGST/tax) and break-even units or selling price in ₹.",
+    keywords: [
+      "landing cost calculator",
+      "landed cost per unit",
+      "break even calculator",
+      "break even units",
+      "import duty landed cost",
+      "wholesale pricing calculator",
+    ],
+    popular: true,
+    latest: true,
+    howTo: [
+      "Enter batch units, unit sourcing cost (₹), freight & logistics (₹), customs/duty & tax (₹), and fixed overhead (₹).",
+      "Enter your planned selling price per unit (₹) to see landed cost per unit, unit contribution, break-even units, and break-even revenue.",
+    ],
+    faqs: [
+      {
+        q: "How is landed cost per unit calculated?",
+        a: "Landed Cost per Unit = (Unit Sourcing Cost × Units + Freight + Duty/Tax + Packaging/Handling) ÷ Units.",
+      },
+      {
+        q: "How is break-even point in units calculated?",
+        a: "Break-Even Units = Fixed Overhead ÷ (Selling Price per Unit − Variable Landed Cost per Unit), whenever contribution per unit is positive.",
+      },
+      {
+        q: "Why include freight and duty before checking margin?",
+        a: "Ignoring freight, customs, or packaging overstates SKU profit—landed cost gives your true baseline before marketplace fees or discounts.",
       },
     ],
   },
@@ -144,7 +180,7 @@ export const tools: ToolItem[] = [
       "merchandise planning",
     ],
     popular: true,
-    latest: true,
+    latest: false,
     howTo: [
       "Enter opening stock units, sold units, closing stock units, average weekly sales units, and gross margin %.",
       "Enter planned sales (₹), planned markdowns (₹), ending inventory target (₹), and on-order + on-hand stock (₹) for OTB.",
@@ -166,6 +202,116 @@ export const tools: ToolItem[] = [
     ],
   },
   {
+    slug: "image-to-pdf-converter",
+    name: "JPG / PNG to PDF Converter",
+    category: "daily-utility",
+    description:
+      "Convert one or more JPG, JPEG, or PNG images into a clean PDF document locally in your browser without uploading files to a server.",
+    keywords: ["jpg to pdf", "png to pdf", "image to pdf converter", "combine photos to pdf", "offline pdf maker"],
+    popular: true,
+    latest: true,
+    howTo: [
+      "Select one or more JPG, JPEG, or PNG images from your device.",
+      "Choose A4 or Fit-to-Image page layout and click Generate & Download PDF.",
+    ],
+    faqs: [
+      {
+        q: "Are my images uploaded to an external server when creating the PDF?",
+        a: "No. PDF generation runs locally in your browser using client-side JavaScript.",
+      },
+      {
+        q: "Can I combine multiple photos into a single PDF?",
+        a: "Yes. Select multiple images at once and each image is placed cleanly on its own PDF page in order.",
+      },
+    ],
+  },
+  {
+    slug: "land-area-converter-india",
+    name: "Indian Land Area Converter (Bigha, Kattha, Decimal, Sq Ft)",
+    category: "daily-utility",
+    description:
+      "Convert land measurements across Square Feet, Square Meters, Acres, Hectares, Decimal/Cent, and editable Bigha / Kattha standards in India.",
+    keywords: [
+      "land area converter india",
+      "bigha to square feet",
+      "kattha to bigha",
+      "decimal to sq ft",
+      "acre to bigha",
+      "property area calculator",
+    ],
+    popular: false,
+    latest: true,
+    howTo: [
+      "Enter the land area value and select your input unit (Sq Ft, Sq Meter, Acre, Hectare, Decimal, Bigha, or Kattha).",
+      "Adjust the Sq Ft per Bigha and Kattha per Bigha values if your state or tehsil uses a regional standard.",
+      "View instant conversions across all units.",
+    ],
+    faqs: [
+      {
+        q: "Why can Bigha and Kattha sizes vary across Indian states?",
+        a: "Unlike Square Feet, Square Meters, Acres, and Hectares, Bigha and Kattha vary by state and district—so the calculator lets you edit Sq Ft per Bigha and Kattha per Bigha to match local land records.",
+      },
+      {
+        q: "How many Square Feet are in 1 Acre and 1 Decimal?",
+        a: "1 Acre equals 43,560 sq ft, and 1 Decimal (cent) equals 1/100th of an acre (435.6 sq ft).",
+      },
+    ],
+  },
+  {
+    slug: "unit-price-comparison-calculator",
+    name: "Unit Price & Pack Comparison Calculator",
+    category: "business",
+    description:
+      "Compare two product pack sizes or wholesale lots by price per gram, kg, ml, liter, or unit in ₹ to spot the better value.",
+    keywords: [
+      "unit price calculator",
+      "price per kg calculator",
+      "pack size comparison",
+      "bulk vs retail price",
+      "cost per unit",
+    ],
+    popular: false,
+    latest: true,
+    howTo: [
+      "Enter Option A and Option B prices (₹) and pack/lot quantities (e.g. grams, ml, or units).",
+      "See cost per unit/100 units, which option is cheaper per unit, and % savings.",
+    ],
+    faqs: [
+      {
+        q: "Why compare price per unit instead of total pack price?",
+        a: "A larger pack can cost more upfront while offering a lower cost per gram, ml, or piece—or occasionally cost more per unit than smaller packs.",
+      },
+      {
+        q: "Can I compare wholesale cartons or multi-packs?",
+        a: "Yes. Enter total lot price in ₹ and total units or weight in the same unit scale for both options.",
+      },
+    ],
+  },
+  {
+    slug: "invoice-bill-split-calculator",
+    name: "Invoice, Tax & Bill Split Calculator",
+    category: "daily-utility",
+    description:
+      "Split a shared bill, group order, or invoice with optional tax/service % and round-off in ₹ per person.",
+    keywords: ["bill split calculator", "expense split india", "invoice share calculator", "per head cost"],
+    popular: false,
+    latest: true,
+    howTo: [
+      "Enter the base bill or order total (₹), optional tax/service charge %, and number of people.",
+      "Review tax amount, total bill, and per-person share in ₹.",
+    ],
+    faqs: [
+      {
+        q: "How is tax/service percentage applied in the bill split?",
+        a: "Tax/Service Amount = Base Amount × (Rate ÷ 100), and Total Bill = Base Amount + Tax/Service Amount, divided equally across participants.",
+      },
+      {
+        q: "Can I use this for shared business samples or team lunch orders?",
+        a: "Yes. Enter the subtotal in ₹, add any applicable tax or charge %, and set the headcount.",
+      },
+    ],
+  },
+  {
     slug: "upi-qr-code-generator",
     name: "UPI & QR Code Generator",
     category: "daily-utility",
@@ -173,7 +319,7 @@ export const tools: ToolItem[] = [
       "Generate QR codes in your browser for UPI payments (upi://pay), website URLs, Wi-Fi details, or text with instant PNG download.",
     keywords: ["upi qr code generator", "qr code generator online", "payment qr code", "free qr generator", "upi link qr"],
     popular: true,
-    latest: true,
+    latest: false,
     howTo: [
       "Select UPI Payment, URL, Wi-Fi, or Plain Text and fill in the required fields.",
       "Verify the generated QR payload and download as PNG directly in your browser.",
@@ -197,7 +343,7 @@ export const tools: ToolItem[] = [
       "Resize and compress JPEG or WebP images locally in your browser by pixel dimensions or quality presets without uploading files.",
     keywords: ["jpeg resizer", "image resizer online", "resize photo kb", "compress jpeg", "image dimensions"],
     popular: false,
-    latest: true,
+    latest: false,
     howTo: [
       "Upload a local image file (JPG, PNG, or WebP) in your browser.",
       "Choose a preset or enter custom width/height and quality %, then download the resized JPEG/WebP.",
@@ -221,6 +367,7 @@ export const tools: ToolItem[] = [
       "Calculate final sale price, rupee savings, and stacked/extra discount impact from MRP in ₹.",
     keywords: ["discount calculator", "mrp discount", "sale price savings", "percentage off"],
     popular: false,
+    latest: false,
     howTo: [
       "Enter the original MRP/price in ₹ and the primary discount percentage.",
       "Optionally add an extra/coupon discount percentage to see combined effective savings.",
@@ -245,6 +392,7 @@ export const tools: ToolItem[] = [
       "Compute X% of Y, what % X is of Y, and percentage increase/decrease between two values.",
     keywords: ["percentage calculator", "percentage change", "percentage increase decrease", "percent of number"],
     popular: false,
+    latest: false,
     howTo: [
       "Enter Value A and Value B in the calculator.",
       "View A% of B, what percentage A is of B, and the percentage change from A to B.",
@@ -268,6 +416,7 @@ export const tools: ToolItem[] = [
       "Calculate exact age in years, months, and days plus total days lived for any date of birth.",
     keywords: ["age calculator", "date of birth age", "years months days", "age on date"],
     popular: false,
+    latest: false,
     howTo: [
       "Select your Date of Birth and an optional 'As of Date' (defaults to today).",
       "View exact age in years, months, and days along with total days lived.",

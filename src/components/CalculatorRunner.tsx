@@ -14,6 +14,267 @@ const pNum = (s: string): number => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 
+function LandingCostCalc({ name }: { name: string }) {
+  const [unitsStr, setUnitsStr] = useState("500");
+  const [unitCostStr, setUnitCostStr] = useState("400");
+  const [freightStr, setFreightStr] = useState("25000");
+  const [dutyTaxStr, setDutyTaxStr] = useState("10000");
+  const [fixedOverheadStr, setFixedOverheadStr] = useState("60000");
+  const [sellingPriceStr, setSellingPriceStr] = useState("950");
+
+  const units = Math.max(1, Math.round(pNum(unitsStr) || 1));
+  const unitCost = pNum(unitCostStr);
+  const freight = pNum(freightStr);
+  const dutyTax = pNum(dutyTaxStr);
+  const fixedOverhead = pNum(fixedOverheadStr);
+  const sellPrice = pNum(sellingPriceStr);
+
+  const totalBatchCost = unitCost * units + freight + dutyTax;
+  const landedPerUnit = totalBatchCost / units;
+  const contributionPerUnit = sellPrice - landedPerUnit;
+  const breakEvenUnits = contributionPerUnit > 0 && fixedOverhead > 0 ? Math.ceil(fixedOverhead / contributionPerUnit) : 0;
+  const breakEvenRevenue = breakEvenUnits * sellPrice;
+
+  return (
+    <div className="mt-6 rounded-xl border bg-white p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-slate-900">{name}</h2>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <label className="block text-sm font-medium text-slate-700">
+          Batch Quantity (Units)
+          <input type="number" min={1} value={unitsStr} onChange={(e) => setUnitsStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Sourcing Cost / Unit (₹)
+          <input type="number" min={0} value={unitCostStr} onChange={(e) => setUnitCostStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Freight &amp; Inbound Logistics (₹)
+          <input type="number" min={0} value={freightStr} onChange={(e) => setFreightStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Customs / Duty / Handling (₹)
+          <input type="number" min={0} value={dutyTaxStr} onChange={(e) => setDutyTaxStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Fixed Overhead (₹)
+          <input type="number" min={0} value={fixedOverheadStr} onChange={(e) => setFixedOverheadStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Planned Selling Price / Unit (₹)
+          <input type="number" min={0} value={sellingPriceStr} onChange={(e) => setSellingPriceStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+      </div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-lg bg-slate-50 p-4">
+          <div className="text-xs text-slate-600">Landed Cost / Unit</div>
+          <div className="mt-1 text-xl font-bold text-slate-900">{inr.format(landedPerUnit)}</div>
+        </div>
+        <div className="rounded-lg bg-slate-50 p-4">
+          <div className="text-xs text-slate-600">Contribution / Unit</div>
+          <div className="mt-1 text-xl font-bold text-slate-900">{inr.format(contributionPerUnit)}</div>
+        </div>
+        <div className="rounded-lg bg-blue-50 p-4">
+          <div className="text-xs text-slate-600">Break-Even Units</div>
+          <div className="mt-1 text-xl font-bold text-blue-800">{breakEvenUnits > 0 ? `${breakEvenUnits.toLocaleString("en-IN")} units` : "—"}</div>
+        </div>
+        <div className="rounded-lg bg-blue-50 p-4">
+          <div className="text-xs text-slate-600">Break-Even Revenue</div>
+          <div className="mt-1 text-xl font-bold text-blue-800">{breakEvenUnits > 0 ? inr.format(breakEvenRevenue) : "—"}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type AreaUnit = "sqft" | "sqm" | "acre" | "hectare" | "decimal" | "bigha" | "kattha";
+
+function LandAreaCalc({ name }: { name: string }) {
+  const [valStr, setValStr] = useState("1");
+  const [fromUnit, setFromUnit] = useState<AreaUnit>("bigha");
+  const [sqftPerBighaStr, setSqftPerBighaStr] = useState("27225");
+  const [katthaPerBighaStr, setKatthaPerBighaStr] = useState("20");
+
+  const inputVal = pNum(valStr);
+  const bighaSqft = Math.max(1, pNum(sqftPerBighaStr) || 27225);
+  const katthaCount = Math.max(1, pNum(katthaPerBighaStr) || 20);
+  const katthaSqft = bighaSqft / katthaCount;
+
+  const toSqft = (amount: number, unit: AreaUnit): number => {
+    switch (unit) {
+      case "sqft":
+        return amount;
+      case "sqm":
+        return amount * 10.7639104;
+      case "acre":
+        return amount * 43560;
+      case "hectare":
+        return amount * 107639.104;
+      case "decimal":
+        return amount * 435.6;
+      case "bigha":
+        return amount * bighaSqft;
+      case "kattha":
+        return amount * katthaSqft;
+    }
+  };
+
+  const totalSqft = toSqft(inputVal, fromUnit);
+
+  return (
+    <div className="mt-6 rounded-xl border bg-white p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-slate-900">{name}</h2>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <label className="block text-sm font-medium text-slate-700">
+          Land Value
+          <input type="number" min={0} step="any" value={valStr} onChange={(e) => setValStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          From Unit
+          <select value={fromUnit} onChange={(e) => setFromUnit(e.target.value as AreaUnit)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900">
+            <option value="bigha">Bigha</option>
+            <option value="kattha">Kattha</option>
+            <option value="decimal">Decimal (Cent)</option>
+            <option value="sqft">Square Feet (Sq Ft)</option>
+            <option value="sqm">Square Meters (Sq M)</option>
+            <option value="acre">Acre</option>
+            <option value="hectare">Hectare</option>
+          </select>
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Sq Ft per Bigha (Editable)
+          <input type="number" min={1} value={sqftPerBighaStr} onChange={(e) => setSqftPerBighaStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Kattha per Bigha (Editable)
+          <input type="number" min={1} value={katthaPerBighaStr} onChange={(e) => setKatthaPerBighaStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+      </div>
+      <dl className="mt-5 divide-y rounded-lg border text-sm">
+        <div className="flex justify-between px-4 py-2"><dt className="text-slate-600">Square Feet</dt><dd className="font-semibold text-slate-900">{totalSqft.toLocaleString("en-IN", { maximumFractionDigits: 2 })} sq ft</dd></div>
+        <div className="flex justify-between px-4 py-2"><dt className="text-slate-600">Square Meters</dt><dd className="font-semibold text-slate-900">{(totalSqft / 10.7639104).toLocaleString("en-IN", { maximumFractionDigits: 2 })} sq m</dd></div>
+        <div className="flex justify-between px-4 py-2"><dt className="text-slate-600">Decimal (Cent)</dt><dd className="font-semibold text-slate-900">{(totalSqft / 435.6).toLocaleString("en-IN", { maximumFractionDigits: 4 })}</dd></div>
+        <div className="flex justify-between px-4 py-2"><dt className="text-slate-600">Acres</dt><dd className="font-semibold text-slate-900">{(totalSqft / 43560).toLocaleString("en-IN", { maximumFractionDigits: 4 })}</dd></div>
+        <div className="flex justify-between px-4 py-2"><dt className="text-slate-600">Hectares</dt><dd className="font-semibold text-slate-900">{(totalSqft / 107639.104).toLocaleString("en-IN", { maximumFractionDigits: 4 })}</dd></div>
+        <div className="flex justify-between px-4 py-2"><dt className="text-slate-600">Bigha (Custom)</dt><dd className="font-semibold text-blue-800">{(totalSqft / bighaSqft).toLocaleString("en-IN", { maximumFractionDigits: 4 })}</dd></div>
+        <div className="flex justify-between px-4 py-2"><dt className="text-slate-600">Kattha (Custom)</dt><dd className="font-semibold text-blue-800">{(totalSqft / katthaSqft).toLocaleString("en-IN", { maximumFractionDigits: 4 })}</dd></div>
+      </dl>
+    </div>
+  );
+}
+
+function UnitPriceCalc({ name }: { name: string }) {
+  const [priceA, setPriceA] = useState("120");
+  const [qtyA, setQtyA] = useState("250");
+  const [priceB, setPriceB] = useState("420");
+  const [qtyB, setQtyB] = useState("1000");
+
+  const pa = pNum(priceA);
+  const qa = pNum(qtyA);
+  const pb = pNum(priceB);
+  const qb = pNum(qtyB);
+
+  const unitA = qa > 0 ? pa / qa : 0;
+  const unitB = qb > 0 ? pb / qb : 0;
+
+  let verdict = "Enter valid prices and quantities";
+  if (unitA > 0 && unitB > 0) {
+    if (unitA < unitB) {
+      const diffPct = ((unitB - unitA) / unitB) * 100;
+      verdict = `Option A is cheaper per unit by ${diffPct.toFixed(2)}%`;
+    } else if (unitB < unitA) {
+      const diffPct = ((unitA - unitB) / unitA) * 100;
+      verdict = `Option B is cheaper per unit by ${diffPct.toFixed(2)}%`;
+    } else {
+      verdict = "Both options have the exact same unit price";
+    }
+  }
+
+  return (
+    <div className="mt-6 rounded-xl border bg-white p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-slate-900">{name}</h2>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="space-y-3 rounded-lg border p-4">
+          <h3 className="text-sm font-semibold text-slate-800">Option A</h3>
+          <label className="block text-sm font-medium text-slate-700">
+            Price (₹)
+            <input type="number" min={0} step="any" value={priceA} onChange={(e) => setPriceA(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+          </label>
+          <label className="block text-sm font-medium text-slate-700">
+            Quantity (g / ml / units)
+            <input type="number" min={0} step="any" value={qtyA} onChange={(e) => setQtyA(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+          </label>
+          <div className="text-xs text-slate-600">
+            Per 100 units: <b>{unitA > 0 ? inr.format(unitA * 100) : "—"}</b>
+          </div>
+        </div>
+        <div className="space-y-3 rounded-lg border p-4">
+          <h3 className="text-sm font-semibold text-slate-800">Option B</h3>
+          <label className="block text-sm font-medium text-slate-700">
+            Price (₹)
+            <input type="number" min={0} step="any" value={priceB} onChange={(e) => setPriceB(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+          </label>
+          <label className="block text-sm font-medium text-slate-700">
+            Quantity (g / ml / units)
+            <input type="number" min={0} step="any" value={qtyB} onChange={(e) => setQtyB(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+          </label>
+          <div className="text-xs text-slate-600">
+            Per 100 units: <b>{unitB > 0 ? inr.format(unitB * 100) : "—"}</b>
+          </div>
+        </div>
+      </div>
+      <div className="mt-5 rounded-lg bg-blue-50 p-4 text-sm font-semibold text-blue-900">{verdict}</div>
+    </div>
+  );
+}
+
+function BillSplitCalc({ name }: { name: string }) {
+  const [subtotalStr, setSubtotalStr] = useState("2400");
+  const [taxPctStr, setTaxPctStr] = useState("5");
+  const [peopleStr, setPeopleStr] = useState("4");
+
+  const sub = pNum(subtotalStr);
+  const taxRate = Math.max(0, parseFloat(taxPctStr) || 0);
+  const people = Math.max(1, Math.round(pNum(peopleStr) || 1));
+
+  const taxAmt = (sub * taxRate) / 100;
+  const grandTotal = sub + taxAmt;
+  const perHead = grandTotal / people;
+
+  return (
+    <div className="mt-6 rounded-xl border bg-white p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-slate-900">{name}</h2>
+      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+        <label className="block text-sm font-medium text-slate-700">
+          Subtotal / Bill Amount (₹)
+          <input type="number" min={0} value={subtotalStr} onChange={(e) => setSubtotalStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Tax / Service Charge (%)
+          <input type="number" min={0} value={taxPctStr} onChange={(e) => setTaxPctStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Number of People
+          <input type="number" min={1} value={peopleStr} onChange={(e) => setPeopleStr(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+      </div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div className="rounded-lg bg-slate-50 p-4">
+          <div className="text-xs text-slate-600">Tax / Charge Amount</div>
+          <div className="mt-1 text-xl font-bold text-slate-800">{inr.format(taxAmt)}</div>
+        </div>
+        <div className="rounded-lg bg-slate-50 p-4">
+          <div className="text-xs text-slate-600">Total Bill</div>
+          <div className="mt-1 text-xl font-bold text-slate-800">{inr.format(grandTotal)}</div>
+        </div>
+        <div className="rounded-lg bg-blue-50 p-4">
+          <div className="text-xs text-slate-600">Per Person ({people})</div>
+          <div className="mt-1 text-2xl font-bold text-blue-800">{inr.format(perHead)}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function GstCalc({ name }: { name: string }) {
   const [mode, setMode] = useState<"exclusive" | "inclusive">("exclusive");
   const [amount, setAmount] = useState("1000");
@@ -570,6 +831,14 @@ function MeeshoCalc({ name }: { name: string }) {
 
 export default function CalculatorRunner({ slug, name }: { slug: string; name: string }) {
   switch (slug) {
+    case "landing-cost-break-even-calculator":
+      return <LandingCostCalc name={name} />;
+    case "land-area-converter-india":
+      return <LandAreaCalc name={name} />;
+    case "unit-price-comparison-calculator":
+      return <UnitPriceCalc name={name} />;
+    case "invoice-bill-split-calculator":
+      return <BillSplitCalc name={name} />;
     case "gst-calculator":
       return <GstCalc name={name} />;
     case "zakat-calculator":

@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} – Free GST, Zakat, Retail Math & Seller Profit Calculators`,
+    default: `${site.name} – Free GST, Zakat, Retail Math, PDF & Seller Profit Calculators`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -18,6 +18,12 @@ export const metadata: Metadata = {
     "smarttoolhub india",
     "gst calculator india",
     "zakat calculator india",
+    "landing cost calculator",
+    "break even calculator",
+    "jpg to pdf converter",
+    "land area converter india",
+    "unit price comparison calculator",
+    "bill split calculator",
     "retail math calculator",
     "sell through calculator",
     "weeks of supply wos",
@@ -36,7 +42,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     url: site.url,
-    title: `${site.name} – Free GST, Zakat, Retail Math & Seller Profit Calculators`,
+    title: `${site.name} – Free GST, Zakat, Retail Math, PDF & Seller Profit Calculators`,
     description: site.description,
   },
 };

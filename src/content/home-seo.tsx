@@ -10,7 +10,12 @@ export default function HomeSeoContent() {
         <Link href="/tools/gst-calculator" className="text-blue-700 underline">GST</Link>,{" "}
         <Link href="/tools/zakat-calculator" className="text-blue-700 underline">Zakat</Link>,{" "}
         <Link href="/tools/profit-margin-calculator" className="text-blue-700 underline">profit margin</Link>,{" "}
+        <Link href="/tools/landing-cost-break-even-calculator" className="text-blue-700 underline">landing cost &amp; break-even</Link>,{" "}
         <Link href="/tools/retail-merchandise-math-calculator" className="text-blue-700 underline">retail math (sell-through, WOS, GMROI, OTB)</Link>,{" "}
+        <Link href="/tools/image-to-pdf-converter" className="text-blue-700 underline">JPG/PNG to PDF</Link>,{" "}
+        <Link href="/tools/land-area-converter-india" className="text-blue-700 underline">Indian land area converter</Link>,{" "}
+        <Link href="/tools/unit-price-comparison-calculator" className="text-blue-700 underline">unit price comparison</Link>,{" "}
+        <Link href="/tools/invoice-bill-split-calculator" className="text-blue-700 underline">bill split</Link>,{" "}
         <Link href="/tools/upi-qr-code-generator" className="text-blue-700 underline">UPI &amp; QR code generator</Link>,{" "}
         <Link href="/tools/jpeg-image-resizer" className="text-blue-700 underline">JPEG &amp; image resizer</Link>,{" "}
         <Link href="/tools/discount-calculator" className="text-blue-700 underline">discounts</Link>,{" "}
