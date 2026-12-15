@@ -8,6 +8,7 @@ export default function HomeSeoContent() {
       <p className="mt-2 text-sm leading-6">
         {site.name} ({site.url}) provides free, browser-based calculators and utilities for India in Indian Rupees (₹)—covering{" "}
         <Link href="/tools/gst-calculator" className="text-blue-700 underline">GST</Link>,{" "}
+        <Link href="/tools/salah-times-calculator" className="text-blue-700 underline">Salah times (Hanafi, Shafi, Ahle Hadith)</Link>,{" "}
         <Link href="/tools/zakat-calculator" className="text-blue-700 underline">Zakat</Link>,{" "}
         <Link href="/tools/profit-margin-calculator" className="text-blue-700 underline">profit margin</Link>,{" "}
         <Link href="/tools/landing-cost-break-even-calculator" className="text-blue-700 underline">landing cost &amp; break-even</Link>,{" "}

@@ -52,7 +52,7 @@ export default function Home() {
           <div className="mx-auto flex w-full max-w-xl flex-col items-center text-center lg:col-span-7 lg:mx-0 lg:max-w-none lg:items-start lg:text-left">
             <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-blue-100 ring-1 ring-white/20 backdrop-blur-xs">
               <span aria-hidden>🇮🇳</span>
-              <span>17 Free Indian Tools</span>
+              <span>{tools.length} Free Indian Tools</span>
               <span className="text-blue-300">•</span>
               <span>100% Browser-Private</span>
             </div>

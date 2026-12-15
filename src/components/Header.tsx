@@ -55,7 +55,7 @@ export default function Header() {
           href="/category/business"
           className="inline-flex min-h-[40px] items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 md:hidden"
         >
-          All 17 Tools →
+          Explore Tools →
         </Link>
       </div>
 

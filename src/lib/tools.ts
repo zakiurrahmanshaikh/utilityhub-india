@@ -29,7 +29,7 @@ export const categories: Category[] = [
     slug: "islamic",
     name: "Islamic Tools",
     icon: "🌙",
-    description: "Calculators for Zakat and related calculations in Indian Rupees.",
+    description: "Salah prayer times (Hanafi, Shafi, Ahle Hadith across cities) and Zakat calculators in Indian Rupees.",
   },
   {
     slug: "business",
@@ -54,6 +54,43 @@ export const categories: Category[] = [
 ];
 
 export const tools: ToolItem[] = [
+  {
+    slug: "salah-times-calculator",
+    name: "Salah Times Calculator (Hanafi, Shafi & Ahle Hadith)",
+    category: "islamic",
+    description:
+      "Calculate daily Salah prayer times for Indian and custom cities with Hanafi (2x shadow), Shafi (1x shadow), and Ahle Hadith (1x shadow) Asr timings.",
+    keywords: [
+      "salah times calculator",
+      "namaz time india",
+      "hanafi asr time",
+      "shafi asr time",
+      "ahle hadith namaz time",
+      "prayer times by city",
+      "fajr dhuhr asr maghrib isha",
+    ],
+    popular: true,
+    latest: true,
+    howTo: [
+      "Choose Hanafi Time, Shafi Time, or Ahle Hadith Time to switch the primary Asr calculation.",
+      "Pick a city preset (Delhi, Mumbai, Hyderabad, Bengaluru, Chennai, Kolkata, Lucknow, Patna, etc.) or enter custom latitude, longitude, and date.",
+      "Compare Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha timings in 12-hour or 24-hour format.",
+    ],
+    faqs: [
+      {
+        q: "What is the difference between Hanafi, Shafi, and Ahle Hadith Asr times?",
+        a: "Hanafi calculates Asr when the shadow equals twice (2x) the object length plus the noon shadow, whereas Shafi and Ahle Hadith calculate Asr at one (1x) shadow length plus the noon shadow.",
+      },
+      {
+        q: "Why do prayer times change across different cities?",
+        a: "Each city has different latitude, longitude, and solar angle relative to the sun, shifting sunrise, midday, sunset, and twilight times.",
+      },
+      {
+        q: "Can I enter a custom city or coordinates?",
+        a: "Yes. Select Custom City or edit latitude, longitude, UTC offset, and Fajr/Isha angles directly.",
+      },
+    ],
+  },
   {
     slug: "gst-calculator",
     name: "GST Calculator",

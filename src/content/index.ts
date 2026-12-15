@@ -15,6 +15,7 @@ import ProfitMarginGuide from "./profit-margin-calculator";
 import RetailMathGuide from "./retail-merchandise-math-calculator";
 import UnitPriceGuide from "./unit-price-comparison-calculator";
 import UpiQrGuide from "./upi-qr-code-generator";
+import SalahTimesGuide from "./salah-times-calculator";
 import ZakatGuide from "./zakat-calculator";
 
 export const guides: Record<string, ComponentType> = {
@@ -34,5 +35,6 @@ export const guides: Record<string, ComponentType> = {
   "retail-merchandise-math-calculator": RetailMathGuide,
   "unit-price-comparison-calculator": UnitPriceGuide,
   "upi-qr-code-generator": UpiQrGuide,
+  "salah-times-calculator": SalahTimesGuide,
   "zakat-calculator": ZakatGuide,
 };
