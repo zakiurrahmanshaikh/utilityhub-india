@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-semibold text-slate-800">{site.name}</p>
-          <p className="mt-2">Free online calculators, retail math, and seller profit tools for India, in rupees (₹).</p>
+          <p className="mt-2">Free online calculators, retail math, browser utilities, and seller profit tools for India in rupees (₹).</p>
         </div>
         <nav aria-labelledby="footer-categories">
           <h2 id="footer-categories" className="font-semibold text-slate-800">
@@ -37,7 +37,7 @@ export default function Footer() {
             Popular Tools
           </h2>
           <ul className="mt-2 space-y-1.5">
-            {popularTools().map((t) => (
+            {popularTools().slice(0, 6).map((t) => (
               <li key={t.slug}>
                 <Link href={`/tools/${t.slug}`} className="hover:text-slate-900 hover:underline">
                   {t.name}
@@ -63,7 +63,7 @@ export default function Footer() {
       </div>
       <div className="border-t">
         <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-slate-500">
-          © {year} {site.name}. Calculators provide estimates for general information and are not tax, financial, legal or religious advice.
+          © {year} {site.name}. Calculators and utilities provide estimates for general information and are not tax, financial, legal or religious advice.
         </p>
       </div>
     </footer>

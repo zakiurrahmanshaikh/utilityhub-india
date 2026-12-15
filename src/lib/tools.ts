@@ -36,7 +36,7 @@ export const categories: Category[] = [
     name: "Business & Retail Math Tools",
     icon: "🧾",
     description:
-      "GST, profit margin, sell-through, weeks of supply (WOS), GMROI, open-to-buy (OTB), discount, and percentage calculators.",
+      "GST, EMI, profit margin, sell-through, weeks of supply (WOS), GMROI, open-to-buy (OTB), discount, and percentage calculators.",
   },
   {
     slug: "ecommerce",
@@ -48,7 +48,8 @@ export const categories: Category[] = [
     slug: "daily-utility",
     name: "Daily Utility Tools",
     icon: "🧮",
-    description: "Everyday calculators including age and quick percentage math.",
+    description:
+      "Fast browser-based utilities including UPI & QR code generator, JPEG/image resizer, age calculator, and percentage math.",
   },
 ];
 
@@ -75,6 +76,30 @@ export const tools: ToolItem[] = [
       {
         q: "How are CGST and SGST calculated for intra-state sales?",
         a: "For intra-state supplies in India, the total GST rate is split equally into half CGST and half SGST.",
+      },
+    ],
+  },
+  {
+    slug: "emi-calculator",
+    name: "Loan EMI Calculator",
+    category: "business",
+    description:
+      "Calculate monthly loan EMI, total interest payable, and total repayment in Indian Rupees (₹) for home, business, auto, or personal loans.",
+    keywords: ["emi calculator india", "loan emi calculator", "monthly emi", "home loan emi", "interest calculator"],
+    popular: true,
+    latest: true,
+    howTo: [
+      "Enter the loan principal in rupees (₹), annual interest rate (%), and loan tenure in months or years.",
+      "Review the exact monthly EMI, total interest cost, and total payment over the full tenure.",
+    ],
+    faqs: [
+      {
+        q: "How is monthly EMI calculated?",
+        a: "EMI = [P × r × (1 + r)^n] ÷ [(1 + r)^n − 1], where P is principal, r is monthly interest rate (annual rate ÷ 12 ÷ 100), and n is total monthly installments.",
+      },
+      {
+        q: "How does tenure affect total interest?",
+        a: "A longer tenure lowers monthly EMI but increases total interest paid over the life of the loan.",
       },
     ],
   },
@@ -121,6 +146,10 @@ export const tools: ToolItem[] = [
         q: "What is the difference between gross margin % and markup %?",
         a: "Gross margin % divides profit by selling price ((Price − Cost) / Price × 100), whereas markup % divides profit by cost ((Price − Cost) / Cost × 100).",
       },
+      {
+        q: "How do I calculate selling price for a target gross margin?",
+        a: "Target Selling Price = Cost ÷ (1 − Target Margin % ÷ 100). For example, a ₹600 cost at a 25% gross margin requires ₹800.",
+      },
     ],
   },
   {
@@ -161,6 +190,54 @@ export const tools: ToolItem[] = [
     ],
   },
   {
+    slug: "upi-qr-code-generator",
+    name: "UPI & QR Code Generator",
+    category: "daily-utility",
+    description:
+      "Generate QR codes in your browser for UPI payments (upi://pay), website URLs, Wi-Fi details, or text with instant SVG and PNG download.",
+    keywords: ["upi qr code generator", "qr code generator online", "payment qr code", "free qr generator", "upi link qr"],
+    popular: true,
+    latest: true,
+    howTo: [
+      "Select UPI Payment, URL, Wi-Fi, or Plain Text and fill in the required fields.",
+      "Verify the generated QR payload and download as PNG or SVG directly in your browser.",
+    ],
+    faqs: [
+      {
+        q: "Are my UPI ID or QR inputs uploaded to a server?",
+        a: "No. QR generation runs locally in your browser without sending your payment details to our servers.",
+      },
+      {
+        q: "Can I include a fixed rupee amount and note in a UPI QR code?",
+        a: "Yes. Enter your UPI ID, payee name, optional amount in ₹, and transaction note to build a standard upi://pay link.",
+      },
+    ],
+  },
+  {
+    slug: "jpeg-image-resizer",
+    name: "JPEG & Image Resizer",
+    category: "daily-utility",
+    description:
+      "Resize and compress JPEG or WebP images locally in your browser by pixel dimensions or quality presets without uploading files.",
+    keywords: ["jpeg resizer", "image resizer online", "resize photo kb", "compress jpeg", "image dimensions"],
+    popular: false,
+    latest: true,
+    howTo: [
+      "Upload a local image file (JPG, PNG, or WebP) in your browser.",
+      "Choose a preset or enter custom width/height and quality %, then download the resized JPEG/WebP.",
+    ],
+    faqs: [
+      {
+        q: "Are my photos uploaded to external servers?",
+        a: "No. All resizing and compression run locally using HTML5 Canvas inside your browser.",
+      },
+      {
+        q: "How do I reduce file size without heavy blur?",
+        a: "Start by setting the target pixel dimensions needed for your form or listing, then adjust quality in small steps while checking the output size.",
+      },
+    ],
+  },
+  {
     slug: "discount-calculator",
     name: "Discount Calculator",
     category: "business",
@@ -177,6 +254,10 @@ export const tools: ToolItem[] = [
       {
         q: "How are two consecutive discounts (e.g., 20% + 10%) calculated?",
         a: "Consecutive discounts apply sequentially: the second discount applies to the reduced price after the first discount, not simply added together.",
+      },
+      {
+        q: "How do I find the effective combined discount % on stacked offers?",
+        a: "Effective Discount % = (Total Rupee Savings ÷ Original MRP) × 100.",
       },
     ],
   },
@@ -197,6 +278,10 @@ export const tools: ToolItem[] = [
         q: "How is percentage change from A to B calculated?",
         a: "Percentage change is ((B − A) / |A|) × 100 when A is not zero.",
       },
+      {
+        q: "How do I find what percentage X is of Y?",
+        a: "Divide X by Y and multiply by 100: (X ÷ Y) × 100.",
+      },
     ],
   },
   {
@@ -204,17 +289,21 @@ export const tools: ToolItem[] = [
     name: "Age Calculator",
     category: "daily-utility",
     description:
-      "Calculate exact age in years, months, and days plus total days lived and next birthday countdown.",
-    keywords: ["age calculator", "date of birth age", "years months days", "next birthday"],
-    popular: true,
+      "Calculate exact age in years, months, and days plus total days lived for any date of birth.",
+    keywords: ["age calculator", "date of birth age", "years months days", "age on date"],
+    popular: false,
     howTo: [
       "Select your Date of Birth and an optional 'As of Date' (defaults to today).",
-      "View exact age in years, months, and days along with total days and days until next birthday.",
+      "View exact age in years, months, and days along with total days lived.",
     ],
     faqs: [
       {
         q: "Can I calculate age as of a specific past or future date?",
-        a: "Yes. Change the 'As of date' input to compute exact age on any selected date.",
+        a: "Yes. Change the 'Calculate Age As Of' date input to compute exact age on any selected date.",
+      },
+      {
+        q: "How are varying month lengths and leap years handled?",
+        a: "The calculator uses actual calendar dates and day differences so month and day counts match the calendar.",
       },
     ],
   },
@@ -226,7 +315,7 @@ export const tools: ToolItem[] = [
       "Estimate Amazon India referral fee, closing fee, shipping fee, GST on fees, net payout, and profit per order in ₹.",
     keywords: ["amazon india fee calculator", "amazon seller fees india", "referral fee closing fee", "amazon net payout"],
     popular: true,
-    latest: true,
+    latest: false,
     howTo: [
       "Enter selling price (₹), product cost (₹), referral fee %, closing fee (₹), shipping fee (₹), and GST % on fees.",
       "Review total seller fees, GST on fees, net settlement payout, and net profit per order.",
@@ -235,6 +324,10 @@ export const tools: ToolItem[] = [
       {
         q: "Can I adjust referral %, closing fee, and shipping to match my Amazon India step?",
         a: "Yes. All fee and cost fields are editable so you can match your exact category referral slab, fulfillment mode, and weight/zone shipping.",
+      },
+      {
+        q: "Why should I check GST on fees separately?",
+        a: "Marketplace fees attract GST on top of the fee amount, reducing your net settlement payout unless offset by eligible input tax credit.",
       },
     ],
   },
@@ -246,7 +339,7 @@ export const tools: ToolItem[] = [
       "Estimate Flipkart commission, collection fee, fixed fee, shipping, GST on fees, net payout, profit and margin after returns in ₹.",
     keywords: ["flipkart", "flipkart seller fees", "commission", "collection fee", "payout", "profit", "returns"],
     popular: true,
-    latest: true,
+    latest: false,
     howTo: [
       "Enter your selling price and product cost in rupees.",
       "Replace the example commission, collection, fixed and shipping fees with the figures from your Flipkart Seller Hub fee preview.",
@@ -274,18 +367,6 @@ export const tools: ToolItem[] = [
         q: "How do I find my break-even selling price?",
         a: "The calculator shows it for delivered orders: product cost plus fixed and shipping fees with GST, divided by one minus the percentage fees with GST. Selling below it loses money on every delivered order.",
       },
-      {
-        q: "Should I remove GST from the selling price first?",
-        a: "If you are GST-registered, yes. The tax in the customer price is owed to the government, so enter the price excluding GST to see your true profit. Use the GST Calculator to find the base price.",
-      },
-      {
-        q: "Does the calculator include ads, packaging and tax deductions at source?",
-        a: "No. Advertising, packaging, storage and any tax deducted at source are not included. Subtract your own estimates from the profit shown for a more realistic figure.",
-      },
-      {
-        q: "How often do Flipkart fees change?",
-        a: "Fee structures are updated from time to time and differ by category. Review your numbers whenever Flipkart announces a change.",
-      },
     ],
   },
   {
@@ -295,7 +376,8 @@ export const tools: ToolItem[] = [
     description:
       "Calculate Meesho supplier/reseller net profit per order after shipping/deductions, return rate impact, and margin in ₹.",
     keywords: ["meesho profit calculator", "meesho supplier margin", "meesho reseller profit", "meesho order profit"],
-    latest: true,
+    popular: false,
+    latest: false,
     howTo: [
       "Enter supplier/customer price (₹), sourcing cost (₹), shipping/deductions (₹), and expected return rate %.",
       "Inspect net profit per delivered order and expected net profit after returns.",
@@ -304,6 +386,10 @@ export const tools: ToolItem[] = [
       {
         q: "Why should Meesho sellers model return rate alongside per-order profit?",
         a: "Return rates directly reduce net realized profit across a batch of orders, so checking expected profit after returns prevents overestimating margins.",
+      },
+      {
+        q: "What happens when a return occurs in the model?",
+        a: "Returned orders do not generate delivered profit and incur sourcing and deduction/return friction, pulling down average per-order profit.",
       },
     ],
   },

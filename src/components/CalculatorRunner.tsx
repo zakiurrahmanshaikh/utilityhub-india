@@ -14,6 +14,77 @@ const pNum = (s: string): number => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 
+function EmiCalc({ name }: { name: string }) {
+  const [principal, setPrincipal] = useState("1000000");
+  const [annualRate, setAnnualRate] = useState("10.5");
+  const [months, setMonths] = useState("36");
+
+  const p = pNum(principal);
+  const r = Math.max(0, parseFloat(annualRate) || 0) / 12 / 100;
+  const n = Math.max(1, Math.round(parseFloat(months) || 1));
+
+  const emi =
+    p > 0
+      ? r > 0
+        ? (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)
+        : p / n
+      : 0;
+  const totalPayment = emi * n;
+  const totalInterest = Math.max(0, totalPayment - p);
+
+  return (
+    <div className="mt-6 rounded-xl border bg-white p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-slate-900">{name}</h2>
+      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+        <label className="block text-sm font-medium text-slate-700">
+          Loan Amount (₹)
+          <input type="number" min={0} value={principal} onChange={(e) => setPrincipal(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Annual Interest Rate (% p.a.)
+          <input type="number" step="0.1" min={0} value={annualRate} onChange={(e) => setAnnualRate(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+        <label className="block text-sm font-medium text-slate-700">
+          Tenure (Months)
+          <input type="number" min={1} max={480} value={months} onChange={(e) => setMonths(e.target.value)} className="mt-1 w-full rounded-lg border px-3 py-2 text-slate-900" />
+        </label>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {[
+          ["12", "1 Yr"],
+          ["24", "2 Yrs"],
+          ["36", "3 Yrs"],
+          ["60", "5 Yrs"],
+          ["120", "10 Yrs"],
+        ].map(([mVal, label]) => (
+          <button
+            key={mVal}
+            type="button"
+            onClick={() => setMonths(mVal)}
+            className="rounded-md border px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-blue-500"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div className="rounded-lg bg-blue-50 p-4">
+          <div className="text-xs text-slate-600">Monthly EMI</div>
+          <div className="mt-1 text-2xl font-bold text-blue-800">{inr.format(emi)}</div>
+        </div>
+        <div className="rounded-lg bg-slate-50 p-4">
+          <div className="text-xs text-slate-600">Total Interest</div>
+          <div className="mt-1 text-xl font-bold text-slate-800">{inr.format(totalInterest)}</div>
+        </div>
+        <div className="rounded-lg bg-slate-50 p-4">
+          <div className="text-xs text-slate-600">Total Payment</div>
+          <div className="mt-1 text-xl font-bold text-slate-800">{inr.format(totalPayment)}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function GstCalc({ name }: { name: string }) {
   const [mode, setMode] = useState<"exclusive" | "inclusive">("exclusive");
   const [amount, setAmount] = useState("1000");
@@ -570,6 +641,8 @@ function MeeshoCalc({ name }: { name: string }) {
 
 export default function CalculatorRunner({ slug, name }: { slug: string; name: string }) {
   switch (slug) {
+    case "emi-calculator":
+      return <EmiCalc name={name} />;
     case "gst-calculator":
       return <GstCalc name={name} />;
     case "zakat-calculator":

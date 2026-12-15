@@ -57,47 +57,6 @@ export default function FlipkartFeeGuide() {
         on a delivered order is ₹349.40. Each returned order loses (₹10 + ₹60) × 1.18 = ₹82.60, so at a 10% return rate the
         expected profit is 0.9 × 349.40 − 0.1 × 82.60 = ₹306.20, a margin of 30.62%.
       </P>
-      <P>
-        The ₹499 item shows why fixed fees matter: the same ₹70 of fixed and shipping charges takes a much bigger bite, leaving a
-        17.74% margin against 34.75% on the ₹2,000 item.
-      </P>
-      <h3 className="mt-6 text-lg font-semibold text-slate-900">How return rates change profit</h3>
-      <Table
-        head={["Return rate", "Expected profit per order (₹1,000 item)"]}
-        rows={[["0%", "₹349.40"], ["10%", "₹306.20"], ["20%", "₹263.00"], ["30%", "₹219.80"]]}
-      />
-      <P>
-        Every 10 points of returns costs about ₹43 per order here. For the ₹1,000 item with a ₹450 cost, the break-even selling
-        price on delivered orders is about ₹604. For the ₹499 item the break-even return rate is about 56.6%, so a product with a
-        thin margin can survive normal returns but not a bad batch.
-      </P>
-
-      <H2>Remove GST From the Selling Price First</H2>
-      <P>
-        Customer prices include GST. If you are GST-registered, the tax inside the price is owed to the government and is not
-        your income. Enter the price excluding GST to see true profit, using the <A to="gst-calculator">GST Calculator</A> to
-        find the base price. A GST-inclusive price of ₹1,180 at 18% has a base of ₹1,000.
-      </P>
-
-      <H2>How to Improve Your Flipkart Profit</H2>
-      <UL>
-        <li><b>Cut returns first.</b> Accurate photos, size charts and descriptions protect margin more cheaply than lowering your price.</li>
-        <li><b>Mind the weight.</b> Lighter, right-sized packaging can reduce the shipping fee.</li>
-        <li><b>Lift low prices.</b> Bundling spreads fixed fees over more value.</li>
-        <li><b>Negotiate product cost.</b> Even a few rupees per unit shows up directly in margin.</li>
-        <li><b>Check the category.</b> A wrong category can mean a different commission rate.</li>
-      </UL>
-
-      <H2>Common Flipkart Fee Calculation Mistakes</H2>
-      <UL>
-        <li><b>Using generic fee rates.</b> Commission and shipping vary by category and weight. Use your own fee preview.</li>
-        <li><b>Forgetting GST on fees.</b> ₹170 of fees becomes ₹200.60 after 18% GST.</li>
-        <li><b>Calculating profit on a GST-inclusive price.</b> Remove the tax portion first.</li>
-        <li><b>Ignoring returns.</b> A delivered profit of ₹349.40 is not what you earn per order once returns are counted.</li>
-        <li><b>Leaving out ads and packaging.</b> These small per-order costs add up.</li>
-        <li><b>Overlooking tax deducted at source.</b> It reduces your cash payout even if you can claim credit later.</li>
-        <li><b>Not rechecking after fee changes.</b> A margin that worked last quarter may not today.</li>
-      </UL>
 
       <H2>Related Calculators</H2>
       <UL>

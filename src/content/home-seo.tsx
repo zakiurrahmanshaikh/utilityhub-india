@@ -6,11 +6,14 @@ export default function HomeSeoContent() {
     <section className="mt-12 rounded-xl border bg-slate-50 p-6 text-slate-700">
       <h2 className="text-xl font-semibold text-slate-900">About {site.name}</h2>
       <p className="mt-2 text-sm leading-6">
-        {site.name} ({site.url}) provides free, instant, browser-based calculators tailored for India in Indian Rupees (₹)—covering{" "}
+        {site.name} ({site.url}) provides free, browser-based calculators and utilities for India in Indian Rupees (₹)—covering{" "}
         <Link href="/tools/gst-calculator" className="text-blue-700 underline">GST</Link>,{" "}
+        <Link href="/tools/emi-calculator" className="text-blue-700 underline">Loan EMI</Link>,{" "}
         <Link href="/tools/zakat-calculator" className="text-blue-700 underline">Zakat</Link>,{" "}
         <Link href="/tools/profit-margin-calculator" className="text-blue-700 underline">profit margin</Link>,{" "}
         <Link href="/tools/retail-merchandise-math-calculator" className="text-blue-700 underline">retail math (sell-through, WOS, GMROI, OTB)</Link>,{" "}
+        <Link href="/tools/upi-qr-code-generator" className="text-blue-700 underline">UPI &amp; QR code generator</Link>,{" "}
+        <Link href="/tools/jpeg-image-resizer" className="text-blue-700 underline">JPEG &amp; image resizer</Link>,{" "}
         <Link href="/tools/discount-calculator" className="text-blue-700 underline">discounts</Link>,{" "}
         <Link href="/tools/amazon-india-fee-calculator" className="text-blue-700 underline">Amazon India fees</Link>,{" "}
         <Link href="/tools/flipkart-fee-calculator" className="text-blue-700 underline">Flipkart seller fees</Link>,{" "}

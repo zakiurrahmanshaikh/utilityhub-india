@@ -11,36 +11,34 @@ import { websiteSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: `${site.name} – Free GST, Zakat, Retail Math & Seller Profit Calculators` },
+  title: { absolute: `${site.name} – Free GST, EMI, Zakat, Retail Math & Seller Profit Calculators` },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,
     url: site.url,
-    title: `${site.name} – Free GST, Zakat, Retail Math & Seller Profit Calculators`,
+    title: `${site.name} – Free GST, EMI, Zakat, Retail Math & Seller Profit Calculators`,
     description: site.description,
   },
 };
 
 const trust = [
-  { icon: "🔒", title: "Private by design", text: "Calculations run in your browser. The numbers you enter in our tools are not sent to our servers." },
+  { icon: "🔒", title: "Private by design", text: "Calculations and QR/image utilities run in your browser without sending your data to our servers." },
   { icon: "🧾", title: "Transparent formulas", text: "Every tool shows how the answer is calculated, with worked examples you can check by hand." },
   { icon: "⚙️", title: "Clear assumptions", text: "Where a result depends on rates or fees that change, the values are editable and clearly labelled as examples." },
-  { icon: "🇮🇳", title: "Built for India", text: "Amounts in rupees, Indian number formatting, GST, and tools for Amazon India, Flipkart and Meesho sellers." },
+  { icon: "🇮🇳", title: "Built for India", text: "Amounts in rupees, Indian number formatting, GST, EMI, UPI QR, and tools for Amazon India, Flipkart and Meesho sellers." },
   { icon: "📱", title: "Fast and mobile-first", text: "Pre-built pages load quickly and every calculator is designed to be comfortable on a phone." },
   { icon: "🆓", title: "Free, no sign-up", text: "Open a tool and use it. No account, no download and no hidden steps." },
 ];
 
 const faqs = [
   { q: "Is SmartToolHub India free to use?", a: "Yes. Every tool is free, with no registration or download." },
-  { q: "Is my data safe?", a: "The numbers you enter are processed in your browser and are not sent to our servers. See the Privacy Policy for details on cookies and advertising." },
+  { q: "Is my data safe?", a: "The numbers, UPI details, and images you enter are processed in your browser and are not sent to our servers. See the Privacy Policy for details on cookies and advertising." },
   { q: "How accurate are the calculators?", a: "They apply standard formulas to the values you enter, and each page explains the method. Results are only as accurate as your inputs, and rates, fees and rules can change." },
-  { q: "Which tools are available?", a: "Zakat, GST, profit margin, retail math (sell-through, WOS, GMROI, OTB), discount, percentage, age, Amazon fee, Flipkart fee and Meesho profit calculators, grouped into Islamic, Business & Retail Math, Ecommerce and Daily Utility categories." },
+  { q: "Which tools are available?", a: "Zakat, GST, Loan EMI, profit margin, retail math (sell-through, WOS, GMROI, OTB), UPI & QR code generator, JPEG & image resizer, discount, percentage, age, Amazon fee, Flipkart fee and Meesho profit calculators." },
   { q: "Why do some calculators have default values I can edit?", a: "Marketplace fees, retail planning targets and tax rates differ by product and change over time. The defaults are examples, so replace them with the figures from your own account, plan, invoice or official notification." },
   { q: "Are the results tax, financial or religious advice?", a: "No. They are estimates for general information. For tax filings, financial decisions or religious rulings, consult a Chartered Accountant, financial adviser or qualified scholar." },
-  { q: "Do the tools work on my phone?", a: "Yes. The site is designed mobile-first and works in any modern mobile browser." },
-  { q: "How can I suggest a new tool or report a mistake?", a: "Use the Contact page. Tool requests and corrections are welcome." },
 ];
 
 export default function Home() {
@@ -53,7 +51,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="mx-auto flex w-full max-w-xl flex-col items-center text-center lg:col-span-6 lg:mx-0 lg:max-w-none lg:items-start lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full bg-blue-800/60 px-3.5 py-1 text-xs font-medium tracking-wide text-blue-100 ring-1 ring-white/15">
-              <span aria-hidden>🇮🇳</span> Free Indian Calculators · No Sign-Up
+              <span aria-hidden>🇮🇳</span> Free Indian Calculators &amp; Utilities · No Sign-Up
             </span>
             <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
               {site.tagline}
@@ -82,7 +80,7 @@ export default function Home() {
             <div className="relative mx-auto w-full">
               <img
                 src="/smarttoolhub-hero.svg"
-                alt="SmartToolHub India calculators for GST, Zakat, margin, retail math, and Indian e-commerce sellers"
+                alt="SmartToolHub India calculators for GST, EMI, Zakat, margin, retail math, QR codes, and Indian e-commerce sellers"
                 className="mx-auto block h-auto w-full object-contain drop-shadow-xl"
               />
             </div>
@@ -104,7 +102,7 @@ export default function Home() {
 
         <section className="mt-10" aria-labelledby="featured">
           <h2 id="featured" className="text-2xl font-semibold">Featured Tools</h2>
-          <p className="mt-1 text-slate-600">Our most-used calculators for tax, Zakat, retail math, marketplace selling and everyday maths.</p>
+          <p className="mt-1 text-slate-600">Our most-used calculators and utilities for tax, EMI, Zakat, retail math, QR codes and marketplace selling.</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{popularTools().map((t) => <ToolCard key={t.slug} tool={t} />)}</div>
         </section>
 
@@ -112,7 +110,7 @@ export default function Home() {
 
         <section className="mt-6" aria-labelledby="latest">
           <h2 id="latest" className="text-2xl font-semibold">Latest Tools</h2>
-          <p className="mt-1 text-slate-600">Recently added and updated calculators.</p>
+          <p className="mt-1 text-slate-600">Recently added and updated calculators and utilities.</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{latestTools().map((t) => <ToolCard key={t.slug} tool={t} />)}</div>
         </section>
 

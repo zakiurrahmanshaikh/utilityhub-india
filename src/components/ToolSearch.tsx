@@ -30,7 +30,7 @@ export default function ToolSearch({ items }: { items: SearchItem[] }) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search tools, e.g. GST, Zakat, WOS, Meesho..."
+          placeholder="Search tools, e.g. GST, EMI, Zakat, QR, JPEG, WOS..."
           aria-label="Search calculators and tools"
           className="w-full px-4 py-3 text-sm outline-none sm:text-base"
         />
