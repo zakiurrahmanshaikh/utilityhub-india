@@ -71,7 +71,7 @@ export default function ImageToPdfConverter({ name }: { name: string }) {
         }
       }
       const pdfBytes = await doc.save();
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blob = new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
       setPdfUrl(URL.createObjectURL(blob));
     } catch {
       setErr("Could not convert one or more images. Try standard JPG or PNG files.");
