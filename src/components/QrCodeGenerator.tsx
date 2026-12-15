@@ -1,54 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import QRCode from "qrcode";
 
 type QrMode = "upi" | "url" | "wifi" | "text";
-
-function buildMatrix(payload: string): boolean[][] {
-  const size = 25;
-  const grid: boolean[][] = Array.from({ length: size }, () => Array(size).fill(false));
-  const reserved: boolean[][] = Array.from({ length: size }, () => Array(size).fill(false));
-
-  const placeFinder = (top: number, left: number) => {
-    for (let r = -1; r <= 7; r++) {
-      for (let c = -1; c <= 7; c++) {
-        const rr = top + r;
-        const cc = left + c;
-        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-        reserved[rr][cc] = true;
-        const inOuter = r === 0 || r === 6 || c === 0 || c === 6;
-        const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-        grid[rr][cc] = inOuter || inInner;
-      }
-    }
-  };
-
-  placeFinder(0, 0);
-  placeFinder(0, size - 7);
-  placeFinder(size - 7, 0);
-
-  let hash = 2166136261;
-  const input = payload.length > 0 ? payload : "https://smarttoolhub.in";
-  for (let i = 0; i < input.length; i++) {
-    hash ^= input.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-
-  let state = hash >>> 0;
-  const nextBit = () => {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    return ((state >>> 24) & 1) === 1;
-  };
-
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      if (!reserved[r][c]) {
-        grid[r][c] = nextBit();
-      }
-    }
-  }
-  return grid;
-}
 
 export default function QrCodeGenerator({ name }: { name: string }) {
   const [mode, setMode] = useState<QrMode>("upi");
@@ -60,8 +15,10 @@ export default function QrCodeGenerator({ name }: { name: string }) {
   const [ssid, setSsid] = useState("ShopWiFi");
   const [wifiPass, setWifiPass] = useState("12345678");
   const [textVal, setTextVal] = useState("Thank you for shopping with us!");
+  const [qrDataUrl, setQrDataUrl] = useState<string>("");
+  const [errorMsg, setErrorMsg] = useState<string>("");
 
-  const payload = useMemo(() => {
+  const payload = (() => {
     if (mode === "upi") {
       const params = new URLSearchParams();
       if (upiId.trim()) params.set("pa", upiId.trim());
@@ -74,32 +31,38 @@ export default function QrCodeGenerator({ name }: { name: string }) {
     if (mode === "url") return urlVal.trim() || "https://smarttoolhub.in";
     if (mode === "wifi") return `WIFI:T:WPA;S:${ssid.trim()};P:${wifiPass};;`;
     return textVal.trim() || "SmartToolHub India";
-  }, [mode, upiId, payeeName, amount, note, urlVal, ssid, wifiPass, textVal]);
+  })();
 
-  const matrix = useMemo(() => buildMatrix(payload), [payload]);
+  useEffect(() => {
+    let active = true;
+    QRCode.toDataURL(payload, {
+      errorCorrectionLevel: "M",
+      margin: 2,
+      width: 320,
+      color: {
+        dark: "#0f172a",
+        light: "#ffffff",
+      },
+    })
+      .then((url) => {
+        if (!active) return;
+        setQrDataUrl(url);
+        setErrorMsg("");
+      })
+      .catch(() => {
+        if (!active) return;
+        setErrorMsg("Could not render QR code for this input.");
+      });
+    return () => {
+      active = false;
+    };
+  }, [payload]);
 
   const downloadPng = () => {
-    const canvas = document.createElement("canvas");
-    const cell = 12;
-    const pad = 24;
-    const totalPx = matrix.length * cell + pad * 2;
-    canvas.width = totalPx;
-    canvas.height = totalPx;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, totalPx, totalPx);
-    ctx.fillStyle = "#0f172a";
-    matrix.forEach((row, r) => {
-      row.forEach((dark, c) => {
-        if (dark) {
-          ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
-        }
-      });
-    });
+    if (!qrDataUrl) return;
     const link = document.createElement("a");
     link.download = `smarttoolhub-${mode}-qr.png`;
-    link.href = canvas.toDataURL("image/png");
+    link.href = qrDataUrl;
     link.click();
   };
 
@@ -179,30 +142,30 @@ export default function QrCodeGenerator({ name }: { name: string }) {
           <div className="rounded-lg bg-slate-50 p-3 text-xs text-slate-600 break-all">
             <span className="font-semibold text-slate-800">Encoded Payload:</span> {payload}
           </div>
+          {errorMsg && <p className="text-xs text-red-600">{errorMsg}</p>}
           <button
             type="button"
             onClick={downloadPng}
-            className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
+            disabled={!qrDataUrl}
+            className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
           >
             Download QR PNG
           </button>
         </div>
 
         <div className="flex flex-col items-center justify-center rounded-xl border bg-slate-50 p-4 lg:col-span-5">
-          <svg
-            viewBox={`0 0 ${matrix.length} ${matrix.length}`}
-            className="h-48 w-48 rounded-lg bg-white p-2 shadow-sm"
-            role="img"
-            aria-label="Generated QR preview"
-          >
-            <rect width={matrix.length} height={matrix.length} fill="#ffffff" />
-            {matrix.map((row, r) =>
-              row.map((dark, c) =>
-                dark ? <rect key={`${r}-${c}`} x={c} y={r} width={1} height={1} fill="#0f172a" /> : null
-              )
-            )}
-          </svg>
-          <p className="mt-2 text-xs text-slate-500">Local browser preview</p>
+          {qrDataUrl ? (
+            <img
+              src={qrDataUrl}
+              alt="Generated QR preview"
+              className="h-48 w-48 rounded-lg bg-white p-2 shadow-sm"
+            />
+          ) : (
+            <div className="flex h-48 w-48 items-center justify-center rounded-lg bg-white text-xs text-slate-400">
+              Generating QR...
+            </div>
+          )}
+          <p className="mt-2 text-xs text-slate-500">ISO QR preview (Level M, client-side)</p>
         </div>
       </div>
     </div>
