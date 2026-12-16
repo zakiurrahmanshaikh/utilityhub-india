@@ -8,6 +8,8 @@ import ImageResizer from "@/components/ImageResizer";
 import ImageToPdfConverter from "@/components/ImageToPdfConverter";
 import QrCodeGenerator from "@/components/QrCodeGenerator";
 import SalahTimesCalculator from "@/components/SalahTimesCalculator";
+import UniversalUnitConverter from "@/components/UniversalUnitConverter";
+import WordCharacterCounter from "@/components/WordCharacterCounter";
 
 export default function Calculators({ slug, name }: { slug: string; name: string }) {
   switch (slug) {
@@ -25,6 +27,10 @@ export default function Calculators({ slug, name }: { slug: string; name: string
       return <ImageKbCompressor name={name} />;
     case "gst-invoice-builder":
       return <GstInvoiceBuilder name={name} />;
+    case "word-character-counter":
+      return <WordCharacterCounter name={name} />;
+    case "unit-converter":
+      return <UniversalUnitConverter name={name} />;
     default:
       return <CalculatorRunner slug={slug} name={name} />;
   }

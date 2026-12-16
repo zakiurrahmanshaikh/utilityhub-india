@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smarttoolhub.in/sitemap.xml
+Host: https://smarttoolhub.in

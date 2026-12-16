@@ -55,6 +55,48 @@ export const categories: Category[] = [
 
 export const tools: ToolItem[] = [
   {
+    slug: "word-character-counter",
+    name: "Word, Character & Reading Time Counter",
+    category: "daily-utility",
+    description:
+      "Count words, characters (with or without spaces), sentences, paragraphs, and reading time instantly in your browser for global writing and forms.",
+    keywords: ["word counter", "character counter", "reading time calculator", "text length tool", "letter count"],
+    popular: true,
+    latest: true,
+    howTo: [
+      "Type or paste your text into the editor box.",
+      "View live word count, character count with/without spaces, sentence/paragraph count, and reading time.",
+      "Copy or clear text with one tap.",
+    ],
+    faqs: [
+      {
+        q: "Is my text stored or uploaded anywhere?",
+        a: "No. Everything runs locally in your browser without sending text to external servers.",
+      },
+    ],
+  },
+  {
+    slug: "unit-converter",
+    name: "Universal Unit Converter (Length, Weight, Volume & Temp)",
+    category: "daily-utility",
+    description:
+      "Convert metric, imperial, and US customary units across length, weight/mass, volume, and temperature globally in your browser.",
+    keywords: ["unit converter", "length converter", "weight converter", "volume converter", "celsius to fahrenheit"],
+    popular: true,
+    latest: true,
+    howTo: [
+      "Select Length, Weight & Mass, Volume, or Temperature.",
+      "Enter a numeric value and choose your starting unit.",
+      "Compare converted values across all units in that category immediately.",
+    ],
+    faqs: [
+      {
+        q: "Does it support both metric and imperial/US units?",
+        a: "Yes. You can convert between meters/kilometers and miles/feet/inches, kilograms/grams and pounds/ounces, liters/mL and US gallons/cups, plus °C, °F, and Kelvin.",
+      },
+    ],
+  },
+  {
     slug: "image-kb-compressor",
     name: "Image Compressor to Target KB (20KB / 50KB / 100KB / 200KB)",
     category: "daily-utility",

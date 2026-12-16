@@ -16,6 +16,8 @@ import RetailMathGuide from "./retail-merchandise-math-calculator";
 import UnitPriceGuide from "./unit-price-comparison-calculator";
 import UpiQrGuide from "./upi-qr-code-generator";
 import SalahTimesGuide from "./salah-times-calculator";
+import UnitConverterGuide from "./unit-converter";
+import WordCharacterCounterGuide from "./word-character-counter";
 import ZakatGuide from "./zakat-calculator";
 
 import GstInvoiceGuide from "./gst-invoice-builder";
@@ -41,5 +43,7 @@ export const guides: Record<string, ComponentType> = {
   "salah-times-calculator": SalahTimesGuide,
     "gst-invoice-builder": GstInvoiceGuide,
   "image-kb-compressor": ImageKbCompressorGuide,
+  "unit-converter": UnitConverterGuide,
+  "word-character-counter": WordCharacterCounterGuide,
   "zakat-calculator": ZakatGuide,
 };
