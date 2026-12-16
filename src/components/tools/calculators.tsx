@@ -2,6 +2,8 @@
 
 import CalculatorRunner from "@/components/CalculatorRunner";
 import FlipkartFeeCalculator from "@/components/FlipkartFeeCalculator";
+import GstInvoiceBuilder from "@/components/GstInvoiceBuilder";
+import ImageKbCompressor from "@/components/ImageKbCompressor";
 import ImageResizer from "@/components/ImageResizer";
 import ImageToPdfConverter from "@/components/ImageToPdfConverter";
 import QrCodeGenerator from "@/components/QrCodeGenerator";
@@ -19,6 +21,10 @@ export default function Calculators({ slug, name }: { slug: string; name: string
       return <ImageToPdfConverter name={name} />;
     case "salah-times-calculator":
       return <SalahTimesCalculator name={name} />;
+    case "image-kb-compressor":
+      return <ImageKbCompressor name={name} />;
+    case "gst-invoice-builder":
+      return <GstInvoiceBuilder name={name} />;
     default:
       return <CalculatorRunner slug={slug} name={name} />;
   }

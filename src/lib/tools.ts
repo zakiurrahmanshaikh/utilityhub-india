@@ -55,6 +55,47 @@ export const categories: Category[] = [
 
 export const tools: ToolItem[] = [
   {
+    slug: "image-kb-compressor",
+    name: "Image Compressor to Target KB (20KB / 50KB / 100KB / 200KB)",
+    category: "daily-utility",
+    description:
+      "Compress photos to a target KB size (20KB, 50KB, 100KB, 200KB) locally in your browser for Indian exam, job, and government forms.",
+    keywords: ["image compressor kb", "photo size reducer 100kb", "compress image to 50kb", "200kb photo compressor"],
+    popular: true,
+    latest: true,
+    howTo: [
+      "Select an image file from your device.",
+      "Tap a target KB preset (20KB, 50KB, 100KB, 200KB) or enter custom KB and max pixel size.",
+      "Download the compressed JPEG directly in your browser.",
+    ],
+    faqs: [
+      {
+        q: "Does my photo get uploaded to a server?",
+        a: "No. Compression runs locally in your browser using HTML5 Canvas.",
+      },
+    ],
+  },
+  {
+    slug: "gst-invoice-builder",
+    name: "GST Invoice & Quotation Generator",
+    category: "business",
+    description:
+      "Generate a clean GST invoice or quotation in Indian Rupees (₹) with CGST/SGST or IGST and print or save as PDF.",
+    keywords: ["gst invoice generator india", "free gst bill maker", "cgst sgst invoice", "quotation maker inr"],
+    popular: true,
+    latest: true,
+    howTo: [
+      "Enter seller name, optional GSTIN, buyer name, item/service details, quantity, unit rate (₹), and GST %.",
+      "Choose CGST + SGST or IGST and click Print / Save PDF.",
+    ],
+    faqs: [
+      {
+        q: "Can I switch between CGST+SGST and IGST?",
+        a: "Yes. Select CGST + SGST for intra-state billing or IGST for inter-state billing.",
+      },
+    ],
+  },
+  {
     slug: "salah-times-calculator",
     name: "Salah Times Calculator (Hanafi, Shafi & Ahle Hadith)",
     category: "islamic",

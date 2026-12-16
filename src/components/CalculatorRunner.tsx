@@ -335,15 +335,26 @@ function GstCalc({ name }: { name: string }) {
           />
         </label>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {["5", "12", "18", "28"].map((preset) => (
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <span className="text-xs font-semibold text-slate-500">Quick GST slabs:</span>
+        {[
+          ["0", "0% Nil"],
+          ["3", "3% Gold/Bullion"],
+          ["5", "5% Essentials"],
+          ["18", "18% Standard"],
+          ["40", "40% Luxury/Special"],
+        ].map(([val, label]) => (
           <button
-            key={preset}
+            key={val}
             type="button"
-            onClick={() => setRate(preset)}
-            className="rounded-md border px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-blue-500"
+            onClick={() => setRate(val)}
+            className={`min-h-[34px] rounded-full px-3 py-1 text-xs font-semibold transition ${
+              rate === val
+                ? "bg-blue-700 text-white"
+                : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
+            }`}
           >
-            {preset}%
+            {label}
           </button>
         ))}
       </div>

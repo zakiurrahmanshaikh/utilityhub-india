@@ -18,6 +18,9 @@ import UpiQrGuide from "./upi-qr-code-generator";
 import SalahTimesGuide from "./salah-times-calculator";
 import ZakatGuide from "./zakat-calculator";
 
+import GstInvoiceGuide from "./gst-invoice-builder";
+import ImageKbCompressorGuide from "./image-kb-compressor";
+
 export const guides: Record<string, ComponentType> = {
   "age-calculator": AgeGuide,
   "amazon-india-fee-calculator": AmazonFeeGuide,
@@ -36,5 +39,7 @@ export const guides: Record<string, ComponentType> = {
   "unit-price-comparison-calculator": UnitPriceGuide,
   "upi-qr-code-generator": UpiQrGuide,
   "salah-times-calculator": SalahTimesGuide,
+    "gst-invoice-builder": GstInvoiceGuide,
+  "image-kb-compressor": ImageKbCompressorGuide,
   "zakat-calculator": ZakatGuide,
 };
