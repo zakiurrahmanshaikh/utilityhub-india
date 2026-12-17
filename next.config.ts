@@ -18,6 +18,23 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async redirects() {
+    return [
+      {
+        source: "/tools/margin-calculator",
+        destination: "/tools/profit-margin-calculator",
+        permanent: true,
+      },
+      {
+        source: "/tools/amazon-fee-calculator",
+        destination: "/tools/amazon-india-fee-calculator",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
+```[cite: 78]
+
+Ise `next.config.ts` mein paste karke commit kar dein; iske baad Vercel automatically naya build deploy kar dega.
