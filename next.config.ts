@@ -35,6 +35,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-```[cite: 78]
-
-Ise `next.config.ts` mein paste karke commit kar dein; iske baad Vercel automatically naya build deploy kar dega.
