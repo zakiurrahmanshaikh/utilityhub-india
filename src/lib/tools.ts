@@ -263,6 +263,14 @@ export const tools: ToolItem[] = [
         q: "How do I calculate selling price for a target gross margin?",
         a: "Target Selling Price = Cost ÷ (1 − Target Margin % ÷ 100). For example, a ₹600 cost at a 25% gross margin requires ₹800.",
       },
+      {
+        q: "Why is a 25% markup not equal to a 25% gross margin?",
+        a: "Markup uses cost as the base while gross margin uses selling price. Adding 25% markup to ₹400 gives ₹500, which is ₹100 profit ÷ ₹500 = 20% gross margin.",
+      },
+      {
+        q: "Does this calculator include GST or marketplace fees?",
+        a: "Use this tool for ex-tax gross margin, then pair it with the GST Calculator and marketplace fee calculators for net payout.",
+      },
     ],
   },
   {
@@ -292,11 +300,15 @@ export const tools: ToolItem[] = [
       },
       {
         q: "How is break-even point in units calculated?",
-        a: "Break-Even Units = Fixed Overhead ÷ (Selling Price per Unit − Variable Landed Cost per Unit), whenever contribution per unit is positive.",
+        a: "Break-Even Units = Fixed Overhead ÷ (Selling Price per Unit − Variable Landed Cost per Unit), rounded up to whole units whenever contribution per unit is positive.",
       },
       {
         q: "Why include freight and duty before checking margin?",
         a: "Ignoring freight, customs, or packaging overstates SKU profit—landed cost gives your true baseline before marketplace fees or discounts.",
+      },
+      {
+        q: "Does buying a larger batch lower my break-even units?",
+        a: "Yes, when fixed freight or handling charges are spread across more units, landed cost per unit drops and contribution per unit rises.",
       },
     ],
   },
@@ -590,6 +602,14 @@ export const tools: ToolItem[] = [
         q: "Why should I check GST on fees separately?",
         a: "Marketplace fees attract GST on top of the fee amount, reducing your net settlement payout unless offset by eligible input tax credit.",
       },
+      {
+        q: "How is net profit per order calculated?",
+        a: "Net Profit = Selling Price − (Referral + Closing + Shipping Fees + GST on Fees) − Product Cost.",
+      },
+      {
+        q: "Are Amazon India fees fixed across all categories?",
+        a: "No. Referral percentages and weight/zone shipping slabs change by category and fulfillment type, so always confirm current rates in Seller Central.",
+      },
     ],
   },
   {
@@ -651,6 +671,14 @@ export const tools: ToolItem[] = [
       {
         q: "What happens when a return occurs in the model?",
         a: "Returned orders do not generate delivered profit and incur sourcing and deduction/return friction, pulling down average per-order profit.",
+      },
+      {
+        q: "How do I find my break-even margin against returns?",
+        a: "Test different return rate percentages in the calculator until expected profit approaches ₹0; keep your actual return rate comfortably below that level.",
+      },
+      {
+        q: "Does this calculator upload my supplier payout sheets?",
+        a: "No. All profit and return calculations run locally in your browser.",
       },
     ],
   },
