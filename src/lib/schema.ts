@@ -34,7 +34,12 @@ export function websiteSchema() {
   };
 }
 
-export function toolSchema(name: string, description: string, slug: string) {
+export function toolSchema(
+  name: string,
+  description: string,
+  slug: string,
+  priceCurrency = "INR"
+) {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -46,7 +51,7 @@ export function toolSchema(name: string, description: string, slug: string) {
     offers: {
       "@type": "Offer",
       price: "0",
-      priceCurrency: "INR",
+      priceCurrency,
     },
     provider: {
       "@type": "Organization",
