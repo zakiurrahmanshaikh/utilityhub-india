@@ -191,11 +191,19 @@ export const tools: ToolItem[] = [
     faqs: [
       {
         q: "How does inclusive vs. exclusive GST calculation work?",
-        a: "For exclusive GST, GST = Base × (Rate / 100) and Total = Base + GST. For inclusive GST, Base = Total / (1 + Rate / 100) and GST = Total − Base.",
+        a: "For exclusive GST, GST = Base × (Rate / 100) and Total = Base + GST. For inclusive GST (reverse GST), Base = Total / (1 + Rate / 100) and GST = Total − Base.",
       },
       {
         q: "How are CGST and SGST calculated for intra-state sales?",
-        a: "For intra-state supplies in India, the total GST rate is split equally into half CGST and half SGST.",
+        a: "For intra-state supplies in India, the total GST rate is split equally into half CGST and half SGST. For inter-state supplies, the full rate is charged as IGST.",
+      },
+      {
+        q: "How do I extract GST from a GST-inclusive MRP or final bill?",
+        a: "Divide the final inclusive price by (1 + GST Rate / 100) to get the base price, then subtract the base price from the total. For example, at 18% GST on ₹1,180, Base = ₹1,180 ÷ 1.18 = ₹1,000 and GST = ₹180.",
+      },
+      {
+        q: "Does this GST calculator store my invoice amounts or tax figures?",
+        a: "No. All GST calculations run locally in your browser without sending your business data to any server.",
       },
     ],
   },
