@@ -222,6 +222,14 @@ export const tools: ToolItem[] = [
         q: "Can I adjust the Nisab threshold in rupees?",
         a: "Yes. Because gold and silver market prices in ₹ fluctuate, you can enter your current Nisab amount directly.",
       },
+      {
+        q: "Are business stock and customer receivables included in Zakat?",
+        a: "Trading inventory and collectible receivables are generally included in Zakatable assets, while personal fixed assets like your home or shop fixtures are excluded.",
+      },
+      {
+        q: "Should I use the gold or silver Nisab threshold?",
+        a: "Both thresholds are used in Fiqh depending on school and household circumstances, so verify the current rate with a qualified scholar.",
+      },
     ],
   },
   {
