@@ -308,16 +308,16 @@ export const tools: ToolItem[] = [
     ],
     faqs: [
       {
-        q: "How is Sell-Through % calculated in retail merchandise planning?",
-        a: "Sell-Through % = (Units Sold / (Units Sold + Closing Stock Units)) × 100 (or Units Sold / Opening Stock Units depending on period convention).",
+        q: "What is a healthy WOS target?",
+        a: "It depends on lead time and seasonality—fast-moving core items run leaner, while imported or seasonal lines need extra buffer for transit delays.",
       },
       {
-        q: "What do Weeks of Supply (WOS) and GMROI tell a merchandise planner?",
-        a: "Weeks of Supply (WOS = Closing Stock Units / Average Weekly Sales Units) shows how many weeks current stock will last, while GMROI (Gross Margin ₹ / Average Inventory Cost ₹) measures gross profit return per rupee invested in inventory.",
+        q: "Should I calculate OTB at cost or retail?",
+        a: "Keep every input on the same valuation basis (retail/ex-VAT or cost), then apply your cost complement when converting to purchase budget.",
       },
       {
-        q: "How is Open-to-Buy (OTB) calculated?",
-        a: "Open-to-Buy (at retail/cost) = Planned Sales + Planned Markdowns + Planned Ending Stock − (On-Hand Stock + On-Order Stock).",
+        q: "Does this calculator upload my inventory sheets?",
+        a: "No—calculations run locally in your browser without storing your stock data.",
       },
     ],
   },
